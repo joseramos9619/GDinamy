@@ -1,5 +1,5 @@
 use futures_util::stream::TryStreamExt;
-use mongodb::bson::{doc, Document};
+use mongodb::bson::Document;
 use serde::{Deserialize, Serialize};
 use tauri::State;
 
@@ -17,6 +17,12 @@ pub struct ParametrosBusqueda {
     pub filtro: Option<serde_json::Value>,
     pub pagina: u64,
     pub tamano_pagina: i64,
+    /// Campos a incluir en la proyección; `None` o lista vacía trae el documento completo.
+    pub proyeccion: Option<Vec<String>>,
+    /// Campo por el que ordenar; `None` o vacío usa `_id` (comportamiento de v1).
+    pub orden_campo: Option<String>,
+    /// `true` = ascendente (1), `false` = descendente (-1).
+    pub orden_ascendente: bool,
 }
 
 #[derive(Serialize)]
@@ -41,14 +47,18 @@ pub async fn buscar_documentos(
     // completa a memoria.
     let tamano_pagina = parametros.tamano_pagina.clamp(1, 200);
     let filtro = json_a_documento(parametros.filtro.unwrap_or_else(|| serde_json::json!({})))?;
+    let orden = construir_orden(parametros.orden_campo, parametros.orden_ascendente);
+    let proyeccion = construir_proyeccion(parametros.proyeccion);
 
-    let cursor = coleccion
+    let mut busqueda = coleccion
         .find(filtro.clone())
         .skip(parametros.pagina * tamano_pagina as u64)
         .limit(tamano_pagina)
-        // Orden fijo por `_id` ascendente: alcance deliberado de v1, no una omisión.
-        .sort(doc! { "_id": 1 })
-        .await?;
+        .sort(orden);
+    if let Some(proyeccion) = proyeccion {
+        busqueda = busqueda.projection(proyeccion);
+    }
+    let cursor = busqueda.await?;
     let documentos: Vec<Document> = cursor.try_collect().await?;
 
     // Re-cuenta en cada página respetando el filtro; `estimated_document_count`
@@ -94,6 +104,45 @@ pub async fn insertar_documento(
 /// string o número plano).
 fn construir_filtro_por_id(id: serde_json::Value) -> Result<Document, AppError> {
     json_a_documento(serde_json::json!({ "_id": id }))
+}
+
+/// Arma el documento de orden para `.sort()`. El campo llega en runtime (no es
+/// literal), por eso se construye con `Document::new()` + `.insert(...)` en vez
+/// del macro `doc!`, que exige claves conocidas en tiempo de compilación.
+fn construir_orden(campo: Option<String>, ascendente: bool) -> Document {
+    let orden_campo = campo
+        .filter(|campo| !campo.trim().is_empty())
+        .unwrap_or_else(|| "_id".to_string());
+    let mut orden = Document::new();
+    orden.insert(orden_campo, if ascendente { 1 } else { -1 });
+    orden
+}
+
+/// Arma el documento de proyección a partir de la lista de campos pedida por
+/// el usuario. Siempre incluye `_id` (sin duplicarlo si ya estaba en la
+/// lista); si no queda ningún campo válido devuelve `None` para traer el
+/// documento completo, igual que el comportamiento de v1.
+fn construir_proyeccion(campos: Option<Vec<String>>) -> Option<Document> {
+    let campos: Vec<String> = campos
+        .unwrap_or_default()
+        .into_iter()
+        .map(|campo| campo.trim().to_string())
+        .filter(|campo| !campo.is_empty())
+        .collect();
+
+    if campos.is_empty() {
+        return None;
+    }
+
+    let mut proyeccion = Document::new();
+    proyeccion.insert("_id", 1);
+    for campo in campos {
+        if campo != "_id" {
+            proyeccion.insert(campo, 1);
+        }
+    }
+
+    Some(proyeccion)
 }
 
 #[derive(Deserialize)]
@@ -188,5 +237,62 @@ mod tests {
         let filtro = construir_filtro_por_id(id).expect("debería construir el filtro");
 
         assert_eq!(filtro, doc! { "_id": "identificador-manual" });
+    }
+
+    #[test]
+    fn construir_orden_por_defecto_usa_id_ascendente_cuando_no_hay_campo() {
+        let orden = construir_orden(None, true);
+
+        assert_eq!(orden, doc! { "_id": 1 });
+    }
+
+    #[test]
+    fn construir_orden_por_defecto_usa_id_cuando_el_campo_esta_vacio_o_en_blanco() {
+        assert_eq!(
+            construir_orden(Some("".to_string()), true),
+            doc! { "_id": 1 }
+        );
+        assert_eq!(
+            construir_orden(Some("   ".to_string()), true),
+            doc! { "_id": 1 }
+        );
+    }
+
+    #[test]
+    fn construir_orden_respeta_el_campo_y_la_direccion_pedidos() {
+        assert_eq!(
+            construir_orden(Some("nombre".to_string()), true),
+            doc! { "nombre": 1 }
+        );
+        assert_eq!(
+            construir_orden(Some("nombre".to_string()), false),
+            doc! { "nombre": -1 }
+        );
+    }
+
+    #[test]
+    fn construir_proyeccion_none_cuando_no_se_piden_campos() {
+        assert_eq!(construir_proyeccion(None), None);
+        assert_eq!(construir_proyeccion(Some(vec![])), None);
+        assert_eq!(
+            construir_proyeccion(Some(vec!["".to_string(), "   ".to_string()])),
+            None
+        );
+    }
+
+    #[test]
+    fn construir_proyeccion_incluye_id_aunque_no_se_pida_explicitamente() {
+        let proyeccion =
+            construir_proyeccion(Some(vec!["nombre".to_string()])).expect("debería proyectar");
+
+        assert_eq!(proyeccion, doc! { "_id": 1, "nombre": 1 });
+    }
+
+    #[test]
+    fn construir_proyeccion_no_duplica_id_si_el_usuario_ya_lo_incluyo() {
+        let proyeccion = construir_proyeccion(Some(vec!["_id".to_string(), "nombre".to_string()]))
+            .expect("debería proyectar");
+
+        assert_eq!(proyeccion, doc! { "_id": 1, "nombre": 1 });
     }
 }
