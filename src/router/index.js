@@ -32,6 +32,11 @@ const routes = [
     name: "exportacion",
     component: () => import("@/components/exportacion/Index.vue"),
   },
+  {
+    path: "/explorador",
+    name: "explorador",
+    component: () => import("@/components/explorador/Index.vue"),
+  },
 ];
 
 const router = createRouter({

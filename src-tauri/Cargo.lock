@@ -1164,6 +1164,7 @@ dependencies = [
 name = "gdinamy"
 version = "0.2.0"
 dependencies = [
+ "futures-util",
  "mongodb",
  "serde",
  "serde_json",
