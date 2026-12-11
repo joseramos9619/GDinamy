@@ -212,7 +212,7 @@ import { computed, onMounted, reactive, ref, watch } from "vue";
 import { storeToRefs } from "pinia";
 
 import { useConexionesStore } from "@/stores/conexionesStore";
-import { useExploradorStore } from "@/stores/exploradorStore";
+import { useExploradorStore } from "@/stores/explorador";
 import { esJsonValido } from "@/utils/validadorJson";
 
 const conexionesStore = useConexionesStore();
@@ -308,8 +308,7 @@ const handleCancelar = () => {
 };
 
 const handleGuardar = async () => {
-  store.documentoEditando = bufferEditor.value;
-  const resultado = await store.guardarDocumentoEditando();
+  const resultado = await store.guardarDocumentoEditando(bufferEditor.value);
   if (resultado.success) {
     dialogoAbierto.value = false;
     snackbar.texto = "Documento guardado";
