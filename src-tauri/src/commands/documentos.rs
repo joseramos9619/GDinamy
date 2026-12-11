@@ -121,7 +121,12 @@ pub async fn actualizar_documento(
     // Mongo rechaza un `replace_one` que intente alterar el `_id`.
     documento.remove("_id");
 
-    coleccion.replace_one(filtro, documento).await?;
+    let resultado = coleccion.replace_one(filtro, documento).await?;
+    if resultado.matched_count == 0 {
+        return Err(AppError::Mensaje(
+            "No se encontró el documento a actualizar".to_string(),
+        ));
+    }
 
     Ok(())
 }
@@ -146,7 +151,12 @@ pub async fn eliminar_documento(
         .collection::<Document>(&parametros.coleccion);
 
     let filtro = construir_filtro_por_id(parametros.id)?;
-    coleccion.delete_one(filtro).await?;
+    let resultado = coleccion.delete_one(filtro).await?;
+    if resultado.deleted_count == 0 {
+        return Err(AppError::Mensaje(
+            "No se encontró el documento a eliminar".to_string(),
+        ));
+    }
 
     Ok(())
 }
