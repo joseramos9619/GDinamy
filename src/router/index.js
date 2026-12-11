@@ -42,6 +42,11 @@ const routes = [
     name: "indices",
     component: () => import("@/components/indices/Index.vue"),
   },
+  {
+    path: "/esquema",
+    name: "esquema",
+    component: () => import("@/components/esquema/Index.vue"),
+  },
 ];
 
 const router = createRouter({
