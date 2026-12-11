@@ -44,6 +44,45 @@
             @keyup.enter="handleBuscar"
           />
 
+          <v-text-field
+            v-model="proyeccionLocal"
+            label="Campos a mostrar (separados por coma, opcional)"
+            placeholder="nombre, email, estado"
+            append-inner-icon="mdi-magnify"
+            class="mt-2 fuente-datos"
+            @click:append-inner="handleCambiarProyeccion"
+            @keyup.enter="handleCambiarProyeccion"
+          />
+
+          <div class="d-flex ga-2 align-center mt-2">
+            <v-text-field
+              v-model="ordenCampoLocal"
+              label="Ordenar por campo (opcional)"
+              placeholder="_id"
+              class="fuente-datos"
+              hide-details
+              @keyup.enter="handleCambiarOrden"
+              @blur="handleCambiarOrden"
+            />
+
+            <v-btn-toggle
+              v-model="ordenAscendenteLocal"
+              mandatory
+              color="primary"
+              density="comfortable"
+              @update:model-value="handleCambiarOrden"
+            >
+              <v-btn
+                :value="true"
+                icon="mdi-sort-ascending"
+              />
+              <v-btn
+                :value="false"
+                icon="mdi-sort-descending"
+              />
+            </v-btn-toggle>
+          </div>
+
           <v-alert
             v-if="isError"
             type="error"
@@ -87,31 +126,38 @@
             class="mt-4"
           />
 
-          <v-list
+          <v-data-table
             v-else
             class="mt-2"
+            :headers="headers"
+            :items="documentos"
+            :item-value="(item) => formatearId(item._id)"
+            hide-default-footer
+            :items-per-page="-1"
+            no-data-text="Sin documentos para mostrar."
           >
-            <v-list-item
-              v-for="doc in documentos"
-              :key="formatearId(doc._id)"
-              :title="`_id: ${formatearId(doc._id)}`"
-              :subtitle="`${Object.keys(doc).length} campos`"
-            >
-              <template #append>
-                <v-btn
-                  variant="text"
-                  prepend-icon="mdi-pencil-outline"
-                  @click="handleVerDocumento(doc)"
-                >
-                  Ver/Editar
-                </v-btn>
-              </template>
-            </v-list-item>
+            <template #[`item._id`]="{ item }">
+              {{ formatearId(item._id) }}
+            </template>
 
-            <v-list-item v-if="!documentos.length">
-              Sin documentos para mostrar.
-            </v-list-item>
-          </v-list>
+            <template
+              v-for="campo in camposDatos"
+              :key="campo"
+              #[`item.${campo}`]="{ item }"
+            >
+              {{ formatearCelda(item[campo]) }}
+            </template>
+
+            <template #[`item.acciones`]="{ item }">
+              <v-btn
+                variant="text"
+                prepend-icon="mdi-pencil-outline"
+                @click="handleVerDocumento(item)"
+              >
+                Ver/Editar
+              </v-btn>
+            </template>
+          </v-data-table>
         </template>
       </v-card-text>
     </v-card>
@@ -226,6 +272,7 @@ const {
   baseDatos,
   colecciones,
   coleccion,
+  proyeccionTexto,
   pagina,
   tamanoPagina,
   documentos,
@@ -240,6 +287,9 @@ const {
 const snackbar = reactive({ abierto: false, texto: "", color: "success" });
 
 const filtroLocal = ref("");
+const proyeccionLocal = ref("");
+const ordenCampoLocal = ref("");
+const ordenAscendenteLocal = ref(true);
 const bufferEditor = ref("");
 const dialogoAbierto = ref(false);
 const confirmarEliminarAbierto = ref(false);
@@ -266,11 +316,39 @@ const textoPaginacion = computed(() => {
   return `Mostrando ${inicio}–${fin} de ${total.value} documentos`;
 });
 
+const camposProyeccion = computed(() =>
+  proyeccionTexto.value
+    .split(",")
+    .map((campo) => campo.trim())
+    .filter(Boolean),
+);
+
+const camposDatos = computed(() => {
+  const campos = camposProyeccion.value.length
+    ? [...camposProyeccion.value]
+    : documentos.value.reduce((acumulado, doc) => {
+        Object.keys(doc).forEach((clave) => {
+          if (!acumulado.includes(clave)) acumulado.push(clave);
+        });
+        return acumulado;
+      }, []);
+
+  return campos.filter((campo) => campo !== "_id");
+});
+
+const headers = computed(() => [
+  { title: "_id", key: "_id", sortable: false },
+  ...camposDatos.value.map((campo) => ({ title: campo, key: campo, sortable: false })),
+  { title: "Acciones", key: "acciones", sortable: false, align: "end" },
+]);
+
 const formatearId = (id) => {
   if (id && typeof id === "object" && "$oid" in id) return id.$oid;
   if (id && typeof id === "object") return JSON.stringify(id);
   return String(id);
 };
+
+const formatearCelda = (valor) => (valor && typeof valor === "object" ? JSON.stringify(valor) : valor);
 
 const handleSeleccionarConexion = (id) => {
   const perfil = perfiles.value.find((p) => p.id === id);
@@ -284,11 +362,22 @@ const handleSeleccionarBaseDatos = (nombreBase) => {
 
 const handleSeleccionarColeccion = (nombreColeccion) => {
   filtroLocal.value = "";
+  proyeccionLocal.value = "";
+  ordenCampoLocal.value = "";
+  ordenAscendenteLocal.value = true;
   store.seleccionarColeccion(nombreColeccion);
 };
 
 const handleBuscar = () => {
   store.cambiarFiltro(filtroLocal.value);
+};
+
+const handleCambiarProyeccion = () => {
+  store.cambiarProyeccion(proyeccionLocal.value);
+};
+
+const handleCambiarOrden = () => {
+  store.cambiarOrden(ordenCampoLocal.value, ordenAscendenteLocal.value);
 };
 
 const handleNuevoDocumento = () => {

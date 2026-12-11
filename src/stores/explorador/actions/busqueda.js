@@ -15,6 +15,11 @@ export default {
       const filtro =
         this.filtroTexto && this.filtroTexto.trim() ? JSON.parse(this.filtroTexto) : undefined;
 
+      const proyeccion = this.proyeccionTexto
+        .split(",")
+        .map((campo) => campo.trim())
+        .filter(Boolean);
+
       const resultado = await buscarDocumentos({
         uri: this.uri,
         baseDatos: this.baseDatos,
@@ -22,6 +27,9 @@ export default {
         filtro,
         pagina: this.pagina,
         tamanoPagina: this.tamanoPagina,
+        proyeccion: proyeccion.length ? proyeccion : undefined,
+        ordenCampo: this.ordenCampo.trim() || null,
+        ordenAscendente: this.ordenAscendente,
       });
 
       this.documentos = resultado.documentos;
@@ -37,6 +45,19 @@ export default {
 
   async cambiarFiltro(nuevoTexto) {
     this.filtroTexto = nuevoTexto;
+    this.pagina = 0;
+    return this.buscar();
+  },
+
+  async cambiarProyeccion(nuevoTexto) {
+    this.proyeccionTexto = nuevoTexto;
+    this.pagina = 0;
+    return this.buscar();
+  },
+
+  async cambiarOrden(campo, ascendente) {
+    this.ordenCampo = campo;
+    this.ordenAscendente = ascendente;
     this.pagina = 0;
     return this.buscar();
   },
