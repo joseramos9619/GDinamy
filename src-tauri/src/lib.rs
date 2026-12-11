@@ -5,6 +5,8 @@ mod sidecar;
 mod state;
 
 use commands::conexion::{list_collections, list_databases, test_connection};
+use commands::exportacion::run_export;
+use commands::importacion::run_import;
 use commands::respaldo::run_backup;
 use commands::restauracion::run_restore;
 use state::AppState;
@@ -22,6 +24,8 @@ pub fn run() {
             list_collections,
             run_backup,
             run_restore,
+            run_import,
+            run_export,
         ])
         .run(tauri::generate_context!())
         .expect("error while running tauri application");
