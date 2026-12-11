@@ -5,7 +5,7 @@
     item-value="id"
   >
     <template #item.tipo="{ item }">
-      {{ item.tipo === "completo" ? "Completo" : "Parcial" }}
+      {{ textoTipo(item) }}
     </template>
     <template #item.fecha="{ item }">
       {{ formatoFecha(item.fecha) }}
@@ -50,4 +50,11 @@ const headers = [
   { title: "Estado", key: "estado" },
   { title: "", key: "acciones", sortable: false },
 ];
+
+function textoTipo(item) {
+  if (item.operacion === "importacion" || item.operacion === "exportacion") {
+    return item.tipo?.toUpperCase() ?? "";
+  }
+  return item.tipo === "completo" ? "Completo" : "Parcial";
+}
 </script>
