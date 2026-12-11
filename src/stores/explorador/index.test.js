@@ -57,6 +57,9 @@ describe("useExploradorStore - buscar", () => {
         filtro: undefined,
         pagina: 0,
         tamanoPagina: 25,
+        proyeccion: undefined,
+        ordenCampo: null,
+        ordenAscendente: true,
       }),
     );
   });
@@ -70,6 +73,70 @@ describe("useExploradorStore - buscar", () => {
     expect(resultado.success).toBe(false);
     expect(store.isError).toBe(true);
     expect(buscarDocumentos).not.toHaveBeenCalled();
+  });
+});
+
+describe("useExploradorStore - cambiarProyeccion", () => {
+  beforeEach(() => {
+    setActivePinia(createPinia());
+    vi.clearAllMocks();
+    buscarDocumentos.mockResolvedValue({ documentos: [], total: 0 });
+  });
+
+  it("actualiza proyeccionTexto, resetea la página y busca con el array de campos", async () => {
+    const store = prepararStore();
+    store.pagina = 3;
+
+    const resultado = await store.cambiarProyeccion("nombre, email");
+
+    expect(resultado.success).toBe(true);
+    expect(store.proyeccionTexto).toBe("nombre, email");
+    expect(store.pagina).toBe(0);
+    expect(buscarDocumentos).toHaveBeenCalledWith(
+      expect.objectContaining({
+        proyeccion: ["nombre", "email"],
+        pagina: 0,
+      }),
+    );
+  });
+
+  it("manda proyeccion undefined cuando el texto queda vacío tras parsear", async () => {
+    const store = prepararStore();
+
+    await store.cambiarProyeccion("  ,  ,  ");
+
+    expect(buscarDocumentos).toHaveBeenCalledWith(
+      expect.objectContaining({
+        proyeccion: undefined,
+      }),
+    );
+  });
+});
+
+describe("useExploradorStore - cambiarOrden", () => {
+  beforeEach(() => {
+    setActivePinia(createPinia());
+    vi.clearAllMocks();
+    buscarDocumentos.mockResolvedValue({ documentos: [], total: 0 });
+  });
+
+  it("actualiza ordenCampo/ordenAscendente, resetea la página y busca con esos valores", async () => {
+    const store = prepararStore();
+    store.pagina = 2;
+
+    const resultado = await store.cambiarOrden("nombre", false);
+
+    expect(resultado.success).toBe(true);
+    expect(store.ordenCampo).toBe("nombre");
+    expect(store.ordenAscendente).toBe(false);
+    expect(store.pagina).toBe(0);
+    expect(buscarDocumentos).toHaveBeenCalledWith(
+      expect.objectContaining({
+        ordenCampo: "nombre",
+        ordenAscendente: false,
+        pagina: 0,
+      }),
+    );
   });
 });
 
