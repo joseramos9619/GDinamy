@@ -9,6 +9,9 @@ export const estadoFormulario = () => ({
   coleccion: null,
 
   filtroTexto: "",
+  proyeccionTexto: "", // campos a mostrar separados por coma; vacío = todos
+  ordenCampo: "", // vacío = _id (igual que hoy)
+  ordenAscendente: true,
   pagina: 0,
   tamanoPagina: TAMANO_PAGINA_DEFECTO,
   documentos: [],
