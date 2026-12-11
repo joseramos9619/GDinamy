@@ -10,6 +10,7 @@ use commands::documentos::{
 };
 use commands::exportacion::run_export;
 use commands::importacion::run_import;
+use commands::indices::{crear_indice, eliminar_indice, listar_indices};
 use commands::respaldo::run_backup;
 use commands::restauracion::run_restore;
 use state::AppState;
@@ -33,6 +34,9 @@ pub fn run() {
             insertar_documento,
             actualizar_documento,
             eliminar_documento,
+            listar_indices,
+            crear_indice,
+            eliminar_indice,
         ])
         .run(tauri::generate_context!())
         .expect("error while running tauri application");

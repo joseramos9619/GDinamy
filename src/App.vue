@@ -46,6 +46,7 @@ const navegacion = [
   { to: "/importacion", titulo: "Importación", icono: "mdi-file-import-outline" },
   { to: "/exportacion", titulo: "Exportación", icono: "mdi-file-export-outline" },
   { to: "/explorador", titulo: "Explorador", icono: "mdi-database-search-outline" },
+  { to: "/indices", titulo: "Índices", icono: "mdi-key-outline" },
   { to: "/conexiones", titulo: "Conexiones", icono: "mdi-server-network" },
   { to: "/historial", titulo: "Historial", icono: "mdi-history" },
 ];
