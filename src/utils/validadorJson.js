@@ -7,3 +7,16 @@ export const esJsonValido = (texto) => {
     return false;
   }
 };
+
+export const esObjetoJsonVacio = (texto) => {
+  if (!texto || !texto.trim()) return false;
+  let valor;
+  try {
+    valor = JSON.parse(texto);
+  } catch {
+    return false;
+  }
+  return (
+    typeof valor === "object" && valor !== null && !Array.isArray(valor) && Object.keys(valor).length === 0
+  );
+};
