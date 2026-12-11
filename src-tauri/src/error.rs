@@ -11,6 +11,9 @@ pub enum AppError {
     #[error("Error al ejecutar el proceso: {0}")]
     Shell(#[from] tauri_plugin_shell::Error),
 
+    #[error("Error de JSON: {0}")]
+    Json(#[from] serde_json::Error),
+
     #[error("{0}")]
     Mensaje(String),
 }
