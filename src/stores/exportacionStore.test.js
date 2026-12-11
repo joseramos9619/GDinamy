@@ -93,6 +93,33 @@ describe("useExportacionStore - iniciarExportacion", () => {
     );
   });
 
+  it("registra un resultado con error cuando el filtro de consulta no es un JSON válido", async () => {
+    const store = useExportacionStore();
+    store.uri = "mongodb://localhost:27017";
+    store.baseDatos = "gdinamy_test";
+    store.coleccion = "usuarios";
+    store.archivo = "/tmp/datos/usuarios.json";
+    store.formato = "json";
+    store.consultaTexto = "{invalido}";
+
+    const resultado = await store.iniciarExportacion();
+
+    expect(resultado.success).toBe(false);
+    expect(store.isError).toBe(true);
+    expect(store.errorMensaje).toBe("El filtro de consulta no es un JSON válido");
+    expect(store.ejecutando).toBe(false);
+
+    expect(ejecutarExportacion).not.toHaveBeenCalled();
+    expect(agregarEntrada).toHaveBeenCalledTimes(1);
+    expect(agregarEntrada).toHaveBeenCalledWith(
+      expect.objectContaining({
+        operacion: "exportacion",
+        estado: "error",
+        error: "El filtro de consulta no es un JSON válido",
+      }),
+    );
+  });
+
   it("envía los campos como arreglo cuando el formato es csv", async () => {
     ejecutarExportacion.mockResolvedValue(undefined);
 

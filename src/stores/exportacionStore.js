@@ -118,12 +118,6 @@ export const useExportacionStore = defineStore("exportacionStore", {
       this.ultimoResultado = null;
       this._resetError();
 
-      if (!esJsonValido(this.consultaTexto)) {
-        this._setError(new Error("El filtro de consulta no es un JSON válido"));
-        this.ejecutando = false;
-        return { success: false, error: this.errorMensaje };
-      }
-
       const canal = `exportacion://progreso/${Date.now()}`;
       const { suscribir, desuscribir } = useProgresoProceso(canal, (payload) => {
         this.lineasConsola.push(payload.linea);
@@ -132,6 +126,10 @@ export const useExportacionStore = defineStore("exportacionStore", {
       const inicio = Date.now();
 
       try {
+        if (!esJsonValido(this.consultaTexto)) {
+          throw new Error("El filtro de consulta no es un JSON válido");
+        }
+
         await suscribir();
 
         const parametros = {
