@@ -4,7 +4,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 vi.mock("@/services/mongo/documentosService", () => ({
   actualizarDocumento: vi.fn(),
   buscarDocumentos: vi.fn(),
-  eliminarDocumentoRemoto: vi.fn(),
+  eliminarDocumento: vi.fn(),
   insertarDocumento: vi.fn(),
 }));
 
@@ -16,11 +16,11 @@ vi.mock("@/services/mongo/conexionService", () => ({
 import {
   actualizarDocumento,
   buscarDocumentos,
-  eliminarDocumentoRemoto,
+  eliminarDocumento,
   insertarDocumento,
 } from "@/services/mongo/documentosService";
 
-import { useExploradorStore } from "@/stores/exploradorStore";
+import { useExploradorStore } from "@/stores/explorador";
 
 const prepararStore = () => {
   const store = useExploradorStore();
@@ -85,9 +85,8 @@ describe("useExploradorStore - guardarDocumentoEditando", () => {
 
     const store = prepararStore();
     store.abrirDocumentoNuevo();
-    store.documentoEditando = '{"nombre": "nuevo"}';
 
-    const resultado = await store.guardarDocumentoEditando();
+    const resultado = await store.guardarDocumentoEditando('{"nombre": "nuevo"}');
 
     expect(resultado.success).toBe(true);
     expect(insertarDocumento).toHaveBeenCalledWith(
@@ -108,9 +107,8 @@ describe("useExploradorStore - guardarDocumentoEditando", () => {
     const store = prepararStore();
     const original = { _id: { $oid: "1" }, nombre: "viejo" };
     store.abrirDocumentoExistente(original);
-    store.documentoEditando = '{"nombre": "editado"}';
 
-    const resultado = await store.guardarDocumentoEditando();
+    const resultado = await store.guardarDocumentoEditando('{"nombre": "editado"}');
 
     expect(resultado.success).toBe(true);
     expect(actualizarDocumento).toHaveBeenCalledWith(
@@ -129,9 +127,8 @@ describe("useExploradorStore - guardarDocumentoEditando", () => {
   it("no llama a ningún servicio si el documento editado no es un JSON válido", async () => {
     const store = prepararStore();
     store.abrirDocumentoNuevo();
-    store.documentoEditando = "{invalido}";
 
-    const resultado = await store.guardarDocumentoEditando();
+    const resultado = await store.guardarDocumentoEditando("{invalido}");
 
     expect(resultado.success).toBe(false);
     expect(store.isError).toBe(true);
@@ -148,7 +145,7 @@ describe("useExploradorStore - eliminarDocumento", () => {
   });
 
   it("elimina el documento y recarga la búsqueda", async () => {
-    eliminarDocumentoRemoto.mockResolvedValue(undefined);
+    eliminarDocumento.mockResolvedValue(undefined);
 
     const store = prepararStore();
     const doc = { _id: { $oid: "1" }, nombre: "a" };
@@ -156,7 +153,7 @@ describe("useExploradorStore - eliminarDocumento", () => {
     const resultado = await store.eliminarDocumento(doc);
 
     expect(resultado.success).toBe(true);
-    expect(eliminarDocumentoRemoto).toHaveBeenCalledWith(
+    expect(eliminarDocumento).toHaveBeenCalledWith(
       expect.objectContaining({
         uri: "mongodb://localhost:27017",
         baseDatos: "gdinamy_test",
