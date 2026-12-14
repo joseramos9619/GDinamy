@@ -86,6 +86,7 @@
             hint="Entre 1 y 500 (por defecto 200)"
             persistent-hint
             class="mt-4"
+            @keyup.enter="handleEjecutar"
           />
 
           <div class="d-flex justify-end mt-4">
