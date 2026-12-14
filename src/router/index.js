@@ -57,6 +57,11 @@ const routes = [
     name: "comparacion",
     component: () => import("@/components/comparacion/Index.vue"),
   },
+  {
+    path: "/acerca-de",
+    name: "acercaDe",
+    component: () => import("@/components/acercaDe/Index.vue"),
+  },
 ];
 
 const router = createRouter({

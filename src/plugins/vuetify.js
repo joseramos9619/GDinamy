@@ -52,6 +52,7 @@ export default createVuetify({
     },
   },
   defaults: {
+    VContainer: { fluid: true },
     VBtn: { rounded: "lg", elevation: 0 },
     VCard: { rounded: "lg", elevation: 0, variant: "outlined" },
     VTextField: { variant: "outlined", density: "comfortable" },
@@ -59,5 +60,11 @@ export default createVuetify({
     VTextarea: { variant: "outlined", density: "comfortable" },
     VChip: { rounded: "pill" },
     VDataTable: { density: "comfortable" },
+    // El VCard dentro de un VDialog necesita fondo opaco para destacar sobre
+    // el scrim gris del diálogo; "outlined" (el default global) lo deja
+    // transparente y se ve el scrim a través. Los defaults anidados se
+    // mezclan con los globales en vez de reemplazarlos, por eso hay que
+    // pisar "variant" acá explícitamente, no alcanza con omitirlo.
+    VDialog: { VCard: { rounded: "lg", elevation: 0, variant: "flat" } },
   },
 });
