@@ -6,31 +6,19 @@
 
     <v-card>
       <v-card-text>
-        <v-select
-          v-model="conexionId"
-          :items="itemsConexiones"
-          label="Conexión"
-          @update:model-value="handleSeleccionarConexion"
+        <SelectorContexto
+          :conexion-id="conexionId"
+          :uri="uri"
+          :bases-datos="basesDatos"
+          :base-datos="baseDatos"
+          :colecciones="colecciones"
+          :coleccion="coleccion"
+          :loading="contexto.isLoading"
+          :items-conexiones="itemsConexiones"
+          @seleccionar-conexion="handleSeleccionarConexion"
+          @seleccionar-base-datos="handleSeleccionarBaseDatos"
+          @seleccionar-coleccion="handleSeleccionarColeccion"
         />
-
-        <template v-if="uri">
-          <v-select
-            :model-value="baseDatos"
-            :items="itemsBasesDatos"
-            :loading="isLoading"
-            label="Base de datos"
-            @update:model-value="handleSeleccionarBaseDatos"
-          />
-
-          <v-select
-            :model-value="coleccion"
-            :items="colecciones"
-            :loading="isLoading"
-            :disabled="!baseDatos"
-            label="Colección"
-            @update:model-value="handleSeleccionarColeccion"
-          />
-        </template>
 
         <template v-if="coleccion">
           <div class="d-flex align-center ga-2 mt-2">
@@ -95,23 +83,22 @@
 </template>
 
 <script setup>
-import { computed, onMounted, reactive } from "vue";
+import { computed, onMounted, reactive, watch } from "vue";
 import { storeToRefs } from "pinia";
 
+import SelectorContexto from "@/components/comunes/SelectorContexto.vue";
 import { useConexionesStore } from "@/stores/conexionesStore";
+import { useContextoConexionStore } from "@/stores/contextoConexionStore";
 import { useEsquemaStore } from "@/stores/esquemaStore";
 
 const conexionesStore = useConexionesStore();
 const { perfiles } = storeToRefs(conexionesStore);
 
+const contexto = useContextoConexionStore();
+const { conexionId, uri, basesDatos, baseDatos, colecciones, coleccion } = storeToRefs(contexto);
+
 const store = useEsquemaStore();
 const {
-  conexionId,
-  uri,
-  basesDatos,
-  baseDatos,
-  colecciones,
-  coleccion,
   tamanoMuestra,
   campos,
   documentosMuestreados,
@@ -124,10 +111,6 @@ const snackbar = reactive({ abierto: false, texto: "", color: "success" });
 
 const itemsConexiones = computed(() =>
   perfiles.value.map((perfil) => ({ title: perfil.nombre, value: perfil.id })),
-);
-
-const itemsBasesDatos = computed(() =>
-  basesDatos.value.map((base) => ({ title: base.nombre, value: base.nombre })),
 );
 
 const headers = [
@@ -155,16 +138,16 @@ const filasTabla = computed(() =>
 
 const handleSeleccionarConexion = (id) => {
   const perfil = perfiles.value.find((p) => p.id === id);
-  if (perfil) store.seleccionarConexion(perfil);
-  store.cargarBasesDatos();
+  if (perfil) contexto.seleccionarConexion(perfil);
+  contexto.cargarBasesDatos();
 };
 
 const handleSeleccionarBaseDatos = (nombreBase) => {
-  store.seleccionarBaseDatos(nombreBase);
+  contexto.seleccionarBaseDatos(nombreBase);
 };
 
 const handleSeleccionarColeccion = (nombreColeccion) => {
-  store.seleccionarColeccion(nombreColeccion);
+  contexto.seleccionarColeccion(nombreColeccion);
 };
 
 const handleAnalizar = async () => {
@@ -173,6 +156,17 @@ const handleAnalizar = async () => {
   snackbar.color = resultado.success ? "success" : "error";
   snackbar.abierto = true;
 };
+
+watch(
+  () => coleccion.value,
+  (nueva) => {
+    if (nueva) {
+      store.reiniciarParaNuevaColeccion();
+      store.analizar();
+    }
+  },
+  { immediate: true },
+);
 
 onMounted(() => {
   conexionesStore.cargarPerfiles();

@@ -6,31 +6,19 @@
 
     <v-card>
       <v-card-text>
-        <v-select
-          v-model="conexionId"
-          :items="itemsConexiones"
-          label="Conexión"
-          @update:model-value="handleSeleccionarConexion"
+        <SelectorContexto
+          :conexion-id="conexionId"
+          :uri="uri"
+          :bases-datos="basesDatos"
+          :base-datos="baseDatos"
+          :colecciones="colecciones"
+          :coleccion="coleccion"
+          :loading="contexto.isLoading"
+          :items-conexiones="itemsConexiones"
+          @seleccionar-conexion="handleSeleccionarConexion"
+          @seleccionar-base-datos="handleSeleccionarBaseDatos"
+          @seleccionar-coleccion="handleSeleccionarColeccion"
         />
-
-        <template v-if="uri">
-          <v-select
-            :model-value="baseDatos"
-            :items="itemsBasesDatos"
-            :loading="isLoading"
-            label="Base de datos"
-            @update:model-value="handleSeleccionarBaseDatos"
-          />
-
-          <v-select
-            :model-value="coleccion"
-            :items="colecciones"
-            :loading="isLoading"
-            :disabled="!baseDatos"
-            label="Colección"
-            @update:model-value="handleSeleccionarColeccion"
-          />
-        </template>
 
         <template v-if="coleccion">
           <v-text-field
@@ -257,21 +245,20 @@
 import { computed, onMounted, reactive, ref, watch } from "vue";
 import { storeToRefs } from "pinia";
 
+import SelectorContexto from "@/components/comunes/SelectorContexto.vue";
 import { useConexionesStore } from "@/stores/conexionesStore";
+import { useContextoConexionStore } from "@/stores/contextoConexionStore";
 import { useExploradorStore } from "@/stores/explorador";
 import { esJsonValido } from "@/utils/validadorJson";
 
 const conexionesStore = useConexionesStore();
 const { perfiles } = storeToRefs(conexionesStore);
 
+const contexto = useContextoConexionStore();
+const { conexionId, uri, basesDatos, baseDatos, colecciones, coleccion } = storeToRefs(contexto);
+
 const store = useExploradorStore();
 const {
-  conexionId,
-  uri,
-  basesDatos,
-  baseDatos,
-  colecciones,
-  coleccion,
   proyeccionTexto,
   pagina,
   tamanoPagina,
@@ -296,10 +283,6 @@ const confirmarEliminarAbierto = ref(false);
 
 const itemsConexiones = computed(() =>
   perfiles.value.map((perfil) => ({ title: perfil.nombre, value: perfil.id })),
-);
-
-const itemsBasesDatos = computed(() =>
-  basesDatos.value.map((base) => ({ title: base.nombre, value: base.nombre })),
 );
 
 const errorFiltro = computed(() => (esJsonValido(filtroLocal.value) ? "" : "JSON inválido"));
@@ -352,20 +335,16 @@ const formatearCelda = (valor) => (valor && typeof valor === "object" ? JSON.str
 
 const handleSeleccionarConexion = (id) => {
   const perfil = perfiles.value.find((p) => p.id === id);
-  if (perfil) store.seleccionarConexion(perfil);
-  store.cargarBasesDatos();
+  if (perfil) contexto.seleccionarConexion(perfil);
+  contexto.cargarBasesDatos();
 };
 
 const handleSeleccionarBaseDatos = (nombreBase) => {
-  store.seleccionarBaseDatos(nombreBase);
+  contexto.seleccionarBaseDatos(nombreBase);
 };
 
 const handleSeleccionarColeccion = (nombreColeccion) => {
-  filtroLocal.value = "";
-  proyeccionLocal.value = "";
-  ordenCampoLocal.value = "";
-  ordenAscendenteLocal.value = true;
-  store.seleccionarColeccion(nombreColeccion);
+  contexto.seleccionarColeccion(nombreColeccion);
 };
 
 const handleBuscar = () => {
@@ -435,6 +414,21 @@ watch(dialogoAbierto, (abierto) => {
     bufferEditor.value = "";
   }
 });
+
+watch(
+  () => coleccion.value,
+  (nueva) => {
+    if (nueva) {
+      store.reiniciarParaNuevaColeccion();
+      filtroLocal.value = "";
+      proyeccionLocal.value = "";
+      ordenCampoLocal.value = "";
+      ordenAscendenteLocal.value = true;
+      store.buscar();
+    }
+  },
+  { immediate: true },
+);
 
 onMounted(() => {
   conexionesStore.cargarPerfiles();

@@ -67,6 +67,7 @@ import { onMounted, ref } from "vue";
 import { getVersion } from "@tauri-apps/api/app";
 import { open } from "@tauri-apps/plugin-shell";
 
+import { useContextoConexionStore } from "@/stores/contextoConexionStore";
 import { anioCreacion, autor, urlPerfilAutor } from "@/utils/infoApp";
 
 const navegacion = [
@@ -89,6 +90,7 @@ const handleAbrirPerfilAutor = () => open(urlPerfilAutor);
 
 onMounted(async () => {
   version.value = await getVersion();
+  useContextoConexionStore().restaurarContexto();
 });
 </script>
 
