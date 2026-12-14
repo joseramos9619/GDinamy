@@ -138,8 +138,8 @@
                   />
                 </td>
                 <td>{{ formatearId(doc._id) }}</td>
-                <td class="fuente-datos">
-                  {{ formatearCelda(doc) }}
+                <td>
+                  <ValorJson :valor="doc" />
                 </td>
               </tr>
             </tbody>
@@ -181,11 +181,11 @@
                   />
                 </td>
                 <td>{{ formatearId(entrada.id) }}</td>
-                <td class="fuente-datos">
-                  {{ formatearCelda(entrada.origen) }}
+                <td>
+                  <ValorJson :valor="entrada.origen" />
                 </td>
-                <td class="fuente-datos">
-                  {{ formatearCelda(entrada.destino) }}
+                <td>
+                  <ValorJson :valor="entrada.destino" />
                 </td>
               </tr>
             </tbody>
@@ -226,8 +226,8 @@
                   />
                 </td>
                 <td>{{ formatearId(doc._id) }}</td>
-                <td class="fuente-datos">
-                  {{ formatearCelda(doc) }}
+                <td>
+                  <ValorJson :valor="doc" />
                 </td>
               </tr>
             </tbody>
@@ -359,6 +359,7 @@ import { computed, onMounted, reactive, ref, watch } from "vue";
 import { storeToRefs } from "pinia";
 
 import SelectorContexto from "@/components/comunes/SelectorContexto.vue";
+import ValorJson from "@/components/comunes/ValorJson.vue";
 import { useComparacionStore } from "@/stores/comparacion";
 import { useConexionesStore } from "@/stores/conexionesStore";
 import { useContextoConexionStore } from "@/stores/contextoConexionStore";
@@ -422,8 +423,6 @@ const formatearId = (id) => {
   if (id && typeof id === "object") return JSON.stringify(id);
   return String(id);
 };
-
-const formatearCelda = (valor) => (valor && typeof valor === "object" ? JSON.stringify(valor) : valor);
 
 const handleSeleccionarConexion = (id) => {
   const perfil = perfiles.value.find((p) => p.id === id);
