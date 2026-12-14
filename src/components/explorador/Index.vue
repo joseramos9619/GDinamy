@@ -133,7 +133,7 @@
               :key="campo"
               #[`item.${campo}`]="{ item }"
             >
-              {{ formatearCelda(item[campo]) }}
+              <ValorJson :valor="item[campo]" />
             </template>
 
             <template #[`item.acciones`]="{ item }">
@@ -246,6 +246,7 @@ import { computed, onMounted, reactive, ref, watch } from "vue";
 import { storeToRefs } from "pinia";
 
 import SelectorContexto from "@/components/comunes/SelectorContexto.vue";
+import ValorJson from "@/components/comunes/ValorJson.vue";
 import { useConexionesStore } from "@/stores/conexionesStore";
 import { useContextoConexionStore } from "@/stores/contextoConexionStore";
 import { useExploradorStore } from "@/stores/explorador";
@@ -330,8 +331,6 @@ const formatearId = (id) => {
   if (id && typeof id === "object") return JSON.stringify(id);
   return String(id);
 };
-
-const formatearCelda = (valor) => (valor && typeof valor === "object" ? JSON.stringify(valor) : valor);
 
 const handleSeleccionarConexion = (id) => {
   const perfil = perfiles.value.find((p) => p.id === id);
