@@ -15,31 +15,19 @@
               Origen
             </h2>
 
-            <v-select
-              v-model="conexionIdOrigen"
-              :items="itemsConexiones"
-              label="Conexión"
-              @update:model-value="handleSeleccionarConexionOrigen"
+            <SelectorContexto
+              :conexion-id="conexionId"
+              :uri="uri"
+              :bases-datos="basesDatos"
+              :base-datos="baseDatos"
+              :colecciones="colecciones"
+              :coleccion="coleccion"
+              :loading="contexto.isLoading"
+              :items-conexiones="itemsConexiones"
+              @seleccionar-conexion="handleSeleccionarConexion"
+              @seleccionar-base-datos="handleSeleccionarBaseDatos"
+              @seleccionar-coleccion="handleSeleccionarColeccion"
             />
-
-            <template v-if="uriOrigen">
-              <v-select
-                :model-value="baseDatosOrigen"
-                :items="itemsBasesDatosOrigen"
-                :loading="isLoading"
-                label="Base de datos"
-                @update:model-value="handleSeleccionarBaseDatosOrigen"
-              />
-
-              <v-select
-                :model-value="coleccionOrigen"
-                :items="coleccionesOrigen"
-                :loading="isLoading"
-                :disabled="!baseDatosOrigen"
-                label="Colección"
-                @update:model-value="handleSeleccionarColeccionOrigen"
-              />
-            </template>
           </v-col>
 
           <v-col
@@ -50,31 +38,19 @@
               Destino
             </h2>
 
-            <v-select
-              v-model="conexionIdDestino"
-              :items="itemsConexiones"
-              label="Conexión"
-              @update:model-value="handleSeleccionarConexionDestino"
+            <SelectorContexto
+              :conexion-id="conexionIdDestino"
+              :uri="uriDestino"
+              :bases-datos="basesDatosDestino"
+              :base-datos="baseDatosDestino"
+              :colecciones="coleccionesDestino"
+              :coleccion="coleccionDestino"
+              :loading="isLoading"
+              :items-conexiones="itemsConexiones"
+              @seleccionar-conexion="handleSeleccionarConexionDestino"
+              @seleccionar-base-datos="handleSeleccionarBaseDatosDestino"
+              @seleccionar-coleccion="handleSeleccionarColeccionDestino"
             />
-
-            <template v-if="uriDestino">
-              <v-select
-                :model-value="baseDatosDestino"
-                :items="itemsBasesDatosDestino"
-                :loading="isLoading"
-                label="Base de datos"
-                @update:model-value="handleSeleccionarBaseDatosDestino"
-              />
-
-              <v-select
-                :model-value="coleccionDestino"
-                :items="coleccionesDestino"
-                :loading="isLoading"
-                :disabled="!baseDatosDestino"
-                label="Colección"
-                @update:model-value="handleSeleccionarColeccionDestino"
-              />
-            </template>
           </v-col>
         </v-row>
 
@@ -379,23 +355,22 @@
 </template>
 
 <script setup>
-import { computed, onMounted, reactive, ref } from "vue";
+import { computed, onMounted, reactive, ref, watch } from "vue";
 import { storeToRefs } from "pinia";
 
+import SelectorContexto from "@/components/comunes/SelectorContexto.vue";
 import { useComparacionStore } from "@/stores/comparacion";
 import { useConexionesStore } from "@/stores/conexionesStore";
+import { useContextoConexionStore } from "@/stores/contextoConexionStore";
 
 const conexionesStore = useConexionesStore();
 const { perfiles } = storeToRefs(conexionesStore);
 
+const contexto = useContextoConexionStore();
+const { conexionId, uri, basesDatos, baseDatos, colecciones, coleccion } = storeToRefs(contexto);
+
 const store = useComparacionStore();
 const {
-  conexionIdOrigen,
-  uriOrigen,
-  basesDatosOrigen,
-  baseDatosOrigen,
-  coleccionesOrigen,
-  coleccionOrigen,
   conexionIdDestino,
   uriDestino,
   basesDatosDestino,
@@ -427,16 +402,8 @@ const itemsConexiones = computed(() =>
   perfiles.value.map((perfil) => ({ title: perfil.nombre, value: perfil.id })),
 );
 
-const itemsBasesDatosOrigen = computed(() =>
-  basesDatosOrigen.value.map((base) => ({ title: base.nombre, value: base.nombre })),
-);
-
-const itemsBasesDatosDestino = computed(() =>
-  basesDatosDestino.value.map((base) => ({ title: base.nombre, value: base.nombre })),
-);
-
 const puedeComparar = computed(
-  () => !!coleccionOrigen.value && !!coleccionDestino.value && !origenIgualADestino.value,
+  () => !!coleccion.value && !!coleccionDestino.value && !origenIgualADestino.value,
 );
 
 const hayFallos = computed(() => resultadosAplicacion.value.some((item) => !item.exito));
@@ -458,21 +425,18 @@ const formatearId = (id) => {
 
 const formatearCelda = (valor) => (valor && typeof valor === "object" ? JSON.stringify(valor) : valor);
 
-const handleSeleccionarConexionOrigen = (id) => {
+const handleSeleccionarConexion = (id) => {
   const perfil = perfiles.value.find((p) => p.id === id);
-  if (perfil) store.seleccionarConexionOrigen(perfil);
-  store.cargarBasesDatosOrigen();
-  seComparo.value = false;
+  if (perfil) contexto.seleccionarConexion(perfil);
+  contexto.cargarBasesDatos();
 };
 
-const handleSeleccionarBaseDatosOrigen = (nombreBase) => {
-  store.seleccionarBaseDatosOrigen(nombreBase);
-  seComparo.value = false;
+const handleSeleccionarBaseDatos = (nombreBase) => {
+  contexto.seleccionarBaseDatos(nombreBase);
 };
 
-const handleSeleccionarColeccionOrigen = (nombreColeccion) => {
-  store.seleccionarColeccionOrigen(nombreColeccion);
-  seComparo.value = false;
+const handleSeleccionarColeccion = (nombreColeccion) => {
+  contexto.seleccionarColeccion(nombreColeccion);
 };
 
 const handleSeleccionarConexionDestino = (id) => {
@@ -518,6 +482,14 @@ const handleConfirmarAplicar = async () => {
     snackbar.abierto = true;
   }
 };
+
+watch(
+  () => [baseDatos.value, coleccion.value],
+  () => {
+    store.limpiarResultados();
+    seComparo.value = false;
+  },
+);
 
 onMounted(() => {
   conexionesStore.cargarPerfiles();

@@ -1,8 +1,10 @@
 import { buscarDocumentos } from "@/services/mongo/documentosService";
+import { useContextoConexionStore } from "@/stores/contextoConexionStore";
 import { esJsonValido } from "@/utils/validadorJson";
 
 export default {
   async buscar() {
+    const contexto = useContextoConexionStore();
     this._resetError();
 
     if (!esJsonValido(this.filtroTexto)) {
@@ -21,9 +23,9 @@ export default {
         .filter(Boolean);
 
       const resultado = await buscarDocumentos({
-        uri: this.uri,
-        baseDatos: this.baseDatos,
-        coleccion: this.coleccion,
+        uri: contexto.uri,
+        baseDatos: contexto.baseDatos,
+        coleccion: contexto.coleccion,
         filtro,
         pagina: this.pagina,
         tamanoPagina: this.tamanoPagina,

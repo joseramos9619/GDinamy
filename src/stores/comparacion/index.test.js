@@ -12,15 +12,17 @@ import {
 } from "@/services/mongo/comparacionService";
 
 import { useComparacionStore } from "@/stores/comparacion";
+import { useContextoConexionStore } from "@/stores/contextoConexionStore";
 
 const configurarLados = (store, { igual = false } = {}) => {
-  store.uriOrigen = "mongodb://localhost:27017";
-  store.baseDatosOrigen = "gdinamy_test";
-  store.coleccionOrigen = "usuarios";
+  const contexto = useContextoConexionStore();
+  contexto.uri = "mongodb://localhost:27017";
+  contexto.baseDatos = "gdinamy_test";
+  contexto.coleccion = "usuarios";
 
-  store.uriDestino = igual ? store.uriOrigen : "mongodb://otro-host:27017";
-  store.baseDatosDestino = igual ? store.baseDatosOrigen : "gdinamy_restaurada";
-  store.coleccionDestino = igual ? store.coleccionOrigen : "usuarios";
+  store.uriDestino = igual ? contexto.uri : "mongodb://otro-host:27017";
+  store.baseDatosDestino = igual ? contexto.baseDatos : "gdinamy_restaurada";
+  store.coleccionDestino = igual ? contexto.coleccion : "usuarios";
 };
 
 describe("useComparacionStore - comparar", () => {
@@ -46,6 +48,7 @@ describe("useComparacionStore - comparar", () => {
     compararColecciones.mockResolvedValue(respuesta);
 
     const store = useComparacionStore();
+    const contexto = useContextoConexionStore();
     configurarLados(store);
 
     const resultado = await store.comparar();
@@ -63,9 +66,9 @@ describe("useComparacionStore - comparar", () => {
     expect(store.seleccionSoloEnDestino).toEqual([false]);
 
     expect(compararColecciones).toHaveBeenCalledWith({
-      uriOrigen: store.uriOrigen,
-      baseDatosOrigen: store.baseDatosOrigen,
-      coleccionOrigen: store.coleccionOrigen,
+      uriOrigen: contexto.uri,
+      baseDatosOrigen: contexto.baseDatos,
+      coleccionOrigen: contexto.coleccion,
       uriDestino: store.uriDestino,
       baseDatosDestino: store.baseDatosDestino,
       coleccionDestino: store.coleccionDestino,

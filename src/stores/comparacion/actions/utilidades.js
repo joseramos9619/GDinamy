@@ -1,4 +1,4 @@
-import { estadoComparacion, estadoDestino, estadoOrigen } from "../state";
+import { estadoComparacion, estadoDestino } from "../state";
 
 export default {
   _setError(err) {
@@ -11,12 +11,12 @@ export default {
     this.errorMensaje = "";
   },
 
-  _limpiarResultados() {
+  limpiarResultados() {
     Object.assign(this, estadoComparacion());
   },
 
   reiniciarTodo() {
-    Object.assign(this, estadoOrigen(), estadoDestino(), estadoComparacion());
+    Object.assign(this, estadoDestino(), estadoComparacion());
     this.limite = null;
     this._resetError();
   },
