@@ -102,7 +102,10 @@ pub async fn insertar_documento(
 /// Arma el filtro `{"_id": id}` dejando que Mongo resuelva el tipo BSON
 /// correcto del `_id` sin importar su forma de origen (`{"$oid": "..."}`,
 /// string o número plano).
-fn construir_filtro_por_id(id: serde_json::Value) -> Result<Document, AppError> {
+///
+/// `pub(crate)` para que `commands::comparacion` pueda reusarla al aplicar
+/// operaciones de sincronización sobre el destino, sin duplicar esta lógica.
+pub(crate) fn construir_filtro_por_id(id: serde_json::Value) -> Result<Document, AppError> {
     json_a_documento(serde_json::json!({ "_id": id }))
 }
 

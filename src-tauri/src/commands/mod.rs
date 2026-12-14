@@ -1,4 +1,5 @@
 pub mod agregacion;
+pub mod comparacion;
 pub mod conexion;
 pub mod documentos;
 pub mod esquema;
