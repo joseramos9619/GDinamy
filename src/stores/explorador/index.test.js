@@ -21,12 +21,14 @@ import {
 } from "@/services/mongo/documentosService";
 
 import { useExploradorStore } from "@/stores/explorador";
+import { useContextoConexionStore } from "@/stores/contextoConexionStore";
 
 const prepararStore = () => {
   const store = useExploradorStore();
-  store.uri = "mongodb://localhost:27017";
-  store.baseDatos = "gdinamy_test";
-  store.coleccion = "usuarios";
+  const contexto = useContextoConexionStore();
+  contexto.uri = "mongodb://localhost:27017";
+  contexto.baseDatos = "gdinamy_test";
+  contexto.coleccion = "usuarios";
   return store;
 };
 
@@ -229,5 +231,48 @@ describe("useExploradorStore - eliminarDocumento", () => {
       }),
     );
     expect(buscarDocumentos).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe("useExploradorStore - reiniciarParaNuevaColeccion", () => {
+  beforeEach(() => {
+    setActivePinia(createPinia());
+    vi.clearAllMocks();
+  });
+
+  it("resetea el formulario de búsqueda/edición sin tocar el contexto compartido", () => {
+    const store = prepararStore();
+    const contexto = useContextoConexionStore();
+
+    store.filtroTexto = '{"activo": true}';
+    store.proyeccionTexto = "nombre, email";
+    store.ordenCampo = "nombre";
+    store.ordenAscendente = false;
+    store.pagina = 3;
+    store.tamanoPagina = 50;
+    store.documentos = [{ _id: { $oid: "1" } }];
+    store.total = 10;
+    store.documentoEditando = "{}";
+    store.documentoOriginal = { _id: { $oid: "1" } };
+    store.esDocumentoNuevo = true;
+
+    store.reiniciarParaNuevaColeccion();
+
+    expect(store.filtroTexto).toBe("");
+    expect(store.proyeccionTexto).toBe("");
+    expect(store.ordenCampo).toBe("");
+    expect(store.ordenAscendente).toBe(true);
+    expect(store.pagina).toBe(0);
+    expect(store.tamanoPagina).toBe(25);
+    expect(store.documentos).toEqual([]);
+    expect(store.total).toBe(0);
+    expect(store.documentoEditando).toBeNull();
+    expect(store.documentoOriginal).toBeNull();
+    expect(store.esDocumentoNuevo).toBe(false);
+
+    // El contexto compartido no vive en este store: no debe verse afectado.
+    expect(contexto.uri).toBe("mongodb://localhost:27017");
+    expect(contexto.baseDatos).toBe("gdinamy_test");
+    expect(contexto.coleccion).toBe("usuarios");
   });
 });

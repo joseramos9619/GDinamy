@@ -8,12 +8,14 @@ vi.mock("@/services/mongo/agregacionService", () => ({
 import { ejecutarAgregacion } from "@/services/mongo/agregacionService";
 
 import { useAgregacionStore } from "@/stores/agregacionStore";
+import { useContextoConexionStore } from "@/stores/contextoConexionStore";
 
 const prepararStore = () => {
   const store = useAgregacionStore();
-  store.uri = "mongodb://localhost:27017";
-  store.baseDatos = "gdinamy_test";
-  store.coleccion = "usuarios";
+  const contexto = useContextoConexionStore();
+  contexto.uri = "mongodb://localhost:27017";
+  contexto.baseDatos = "gdinamy_test";
+  contexto.coleccion = "usuarios";
   return store;
 };
 
@@ -83,5 +85,34 @@ describe("useAgregacionStore - ejecutar", () => {
     expect(store.isError).toBe(true);
     expect(store.errorMensaje).toBeTruthy();
     expect(ejecutarAgregacion).not.toHaveBeenCalled();
+  });
+});
+
+describe("useAgregacionStore - reiniciarParaNuevaColeccion", () => {
+  beforeEach(() => {
+    setActivePinia(createPinia());
+    vi.clearAllMocks();
+  });
+
+  it("resetea etapas/resultados/truncado pero preserva limite y el contexto compartido", () => {
+    const store = prepararStore();
+    const contexto = useContextoConexionStore();
+
+    store.limite = 999;
+    store.etapas = ['{"$match": {}}', '{"$group": {}}'];
+    store.resultados = [{ _id: "a1" }];
+    store.truncado = true;
+
+    store.reiniciarParaNuevaColeccion();
+
+    expect(store.etapas).toEqual([""]);
+    expect(store.resultados).toEqual([]);
+    expect(store.truncado).toBe(false);
+    expect(store.limite).toBe(999);
+
+    // El contexto compartido no vive en este store: no debe verse afectado.
+    expect(contexto.uri).toBe("mongodb://localhost:27017");
+    expect(contexto.baseDatos).toBe("gdinamy_test");
+    expect(contexto.coleccion).toBe("usuarios");
   });
 });

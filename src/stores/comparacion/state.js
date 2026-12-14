@@ -1,12 +1,3 @@
-export const estadoOrigen = () => ({
-  conexionIdOrigen: null,
-  uriOrigen: "",
-  basesDatosOrigen: [],
-  baseDatosOrigen: null,
-  coleccionesOrigen: [],
-  coleccionOrigen: null,
-});
-
 export const estadoDestino = () => ({
   conexionIdDestino: null,
   uriDestino: "",
@@ -39,7 +30,6 @@ export default () => ({
   isError: false,
   errorMensaje: "",
   limite: null,
-  ...estadoOrigen(),
   ...estadoDestino(),
   ...estadoComparacion(),
 });

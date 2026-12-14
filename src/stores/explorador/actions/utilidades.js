@@ -11,7 +11,7 @@ export default {
     this.errorMensaje = "";
   },
 
-  reiniciarFormulario() {
+  reiniciarParaNuevaColeccion() {
     Object.assign(this, estadoFormulario());
   },
 };

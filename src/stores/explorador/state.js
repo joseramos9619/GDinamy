@@ -1,13 +1,6 @@
 const TAMANO_PAGINA_DEFECTO = 25;
 
 export const estadoFormulario = () => ({
-  conexionId: null,
-  uri: "",
-  basesDatos: [],
-  baseDatos: null,
-  colecciones: [],
-  coleccion: null,
-
   filtroTexto: "",
   proyeccionTexto: "", // campos a mostrar separados por coma; vacío = todos
   ordenCampo: "", // vacío = _id (igual que hoy)

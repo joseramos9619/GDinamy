@@ -14,6 +14,7 @@ import {
 } from "@/services/mongo/indicesService";
 
 import { useIndicesStore } from "@/stores/indicesStore";
+import { useContextoConexionStore } from "@/stores/contextoConexionStore";
 
 describe("useIndicesStore - cargarIndices", () => {
   beforeEach(() => {
@@ -29,9 +30,10 @@ describe("useIndicesStore - cargarIndices", () => {
     listarIndices.mockResolvedValue(indices);
 
     const store = useIndicesStore();
-    store.uri = "mongodb://localhost:27017";
-    store.baseDatos = "gdinamy_test";
-    store.coleccion = "usuarios";
+    const contexto = useContextoConexionStore();
+    contexto.uri = "mongodb://localhost:27017";
+    contexto.baseDatos = "gdinamy_test";
+    contexto.coleccion = "usuarios";
 
     const resultado = await store.cargarIndices();
 
@@ -54,9 +56,10 @@ describe("useIndicesStore - crearIndice", () => {
 
   it("no llama al servicio y marca isError cuando clavesTexto es JSON inválido", async () => {
     const store = useIndicesStore();
-    store.uri = "mongodb://localhost:27017";
-    store.baseDatos = "gdinamy_test";
-    store.coleccion = "usuarios";
+    const contexto = useContextoConexionStore();
+    contexto.uri = "mongodb://localhost:27017";
+    contexto.baseDatos = "gdinamy_test";
+    contexto.coleccion = "usuarios";
     store.clavesTexto = "{campo: 1}";
 
     const resultado = await store.crearIndice();
@@ -68,9 +71,10 @@ describe("useIndicesStore - crearIndice", () => {
 
   it("no llama al servicio y marca isError cuando clavesTexto es un objeto JSON vacío", async () => {
     const store = useIndicesStore();
-    store.uri = "mongodb://localhost:27017";
-    store.baseDatos = "gdinamy_test";
-    store.coleccion = "usuarios";
+    const contexto = useContextoConexionStore();
+    contexto.uri = "mongodb://localhost:27017";
+    contexto.baseDatos = "gdinamy_test";
+    contexto.coleccion = "usuarios";
     store.clavesTexto = "{}";
 
     const resultado = await store.crearIndice();
@@ -82,9 +86,10 @@ describe("useIndicesStore - crearIndice", () => {
 
   it("no llama al servicio y marca isError cuando clavesTexto está vacío", async () => {
     const store = useIndicesStore();
-    store.uri = "mongodb://localhost:27017";
-    store.baseDatos = "gdinamy_test";
-    store.coleccion = "usuarios";
+    const contexto = useContextoConexionStore();
+    contexto.uri = "mongodb://localhost:27017";
+    contexto.baseDatos = "gdinamy_test";
+    contexto.coleccion = "usuarios";
     store.clavesTexto = "";
 
     const resultado = await store.crearIndice();
@@ -102,9 +107,10 @@ describe("useIndicesStore - crearIndice", () => {
     ]);
 
     const store = useIndicesStore();
-    store.uri = "mongodb://localhost:27017";
-    store.baseDatos = "gdinamy_test";
-    store.coleccion = "usuarios";
+    const contexto = useContextoConexionStore();
+    contexto.uri = "mongodb://localhost:27017";
+    contexto.baseDatos = "gdinamy_test";
+    contexto.coleccion = "usuarios";
     store.clavesTexto = '{"email": 1}';
     store.nombreTexto = "";
     store.unico = true;
@@ -137,9 +143,10 @@ describe("useIndicesStore - eliminarIndice", () => {
     listarIndices.mockResolvedValue([{ nombre: "_id_", claves: { _id: 1 }, unico: false }]);
 
     const store = useIndicesStore();
-    store.uri = "mongodb://localhost:27017";
-    store.baseDatos = "gdinamy_test";
-    store.coleccion = "usuarios";
+    const contexto = useContextoConexionStore();
+    contexto.uri = "mongodb://localhost:27017";
+    contexto.baseDatos = "gdinamy_test";
+    contexto.coleccion = "usuarios";
 
     const resultado = await store.eliminarIndice("email_1");
 
@@ -158,9 +165,10 @@ describe("useIndicesStore - eliminarIndice", () => {
     eliminarIndiceRemoto.mockRejectedValue(new Error("No se puede eliminar el índice _id_"));
 
     const store = useIndicesStore();
-    store.uri = "mongodb://localhost:27017";
-    store.baseDatos = "gdinamy_test";
-    store.coleccion = "usuarios";
+    const contexto = useContextoConexionStore();
+    contexto.uri = "mongodb://localhost:27017";
+    contexto.baseDatos = "gdinamy_test";
+    contexto.coleccion = "usuarios";
 
     const resultado = await store.eliminarIndice("_id_");
 
@@ -168,5 +176,37 @@ describe("useIndicesStore - eliminarIndice", () => {
     expect(store.isError).toBe(true);
     expect(store.errorMensaje).toBe("No se puede eliminar el índice _id_");
     expect(listarIndices).not.toHaveBeenCalled();
+  });
+});
+
+describe("useIndicesStore - reiniciarParaNuevaColeccion", () => {
+  beforeEach(() => {
+    setActivePinia(createPinia());
+    vi.clearAllMocks();
+  });
+
+  it("resetea indices y el formulario de creación sin tocar el contexto compartido", () => {
+    const store = useIndicesStore();
+    const contexto = useContextoConexionStore();
+    contexto.uri = "mongodb://localhost:27017";
+    contexto.baseDatos = "gdinamy_test";
+    contexto.coleccion = "usuarios";
+
+    store.indices = [{ nombre: "_id_", claves: { _id: 1 }, unico: false }];
+    store.clavesTexto = '{"email": 1}';
+    store.nombreTexto = "email_1";
+    store.unico = true;
+
+    store.reiniciarParaNuevaColeccion();
+
+    expect(store.indices).toEqual([]);
+    expect(store.clavesTexto).toBe("");
+    expect(store.nombreTexto).toBe("");
+    expect(store.unico).toBe(false);
+
+    // El contexto compartido no vive en este store: no debe verse afectado.
+    expect(contexto.uri).toBe("mongodb://localhost:27017");
+    expect(contexto.baseDatos).toBe("gdinamy_test");
+    expect(contexto.coleccion).toBe("usuarios");
   });
 });

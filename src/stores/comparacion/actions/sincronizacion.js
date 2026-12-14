@@ -60,7 +60,7 @@ export default {
       // permitir un segundo "aplicar" sobre datos que ya no coinciden con lo
       // comparado. Se limpia todo salvo `resultadosAplicacion`, que se fija
       // después con el resultado real.
-      this._limpiarResultados();
+      this.limpiarResultados();
       this.resultadosAplicacion = resultado;
 
       return { success: true, data: resultado };

@@ -1,20 +1,23 @@
 import { compararColecciones } from "@/services/mongo/comparacionService";
+import { useContextoConexionStore } from "@/stores/contextoConexionStore";
 
 export const getters = {
   origenIgualADestino() {
+    const contexto = useContextoConexionStore();
     return (
-      !!this.uriOrigen &&
-      !!this.baseDatosOrigen &&
-      !!this.coleccionOrigen &&
-      this.uriOrigen === this.uriDestino &&
-      this.baseDatosOrigen === this.baseDatosDestino &&
-      this.coleccionOrigen === this.coleccionDestino
+      !!contexto.uri &&
+      !!contexto.baseDatos &&
+      !!contexto.coleccion &&
+      contexto.uri === this.uriDestino &&
+      contexto.baseDatos === this.baseDatosDestino &&
+      contexto.coleccion === this.coleccionDestino
     );
   },
 };
 
 export default {
   async comparar() {
+    const contexto = useContextoConexionStore();
     this._resetError();
 
     if (this.origenIgualADestino) {
@@ -29,9 +32,9 @@ export default {
     this.isLoading = true;
     try {
       const resultado = await compararColecciones({
-        uriOrigen: this.uriOrigen,
-        baseDatosOrigen: this.baseDatosOrigen,
-        coleccionOrigen: this.coleccionOrigen,
+        uriOrigen: contexto.uri,
+        baseDatosOrigen: contexto.baseDatos,
+        coleccionOrigen: contexto.coleccion,
         uriDestino: this.uriDestino,
         baseDatosDestino: this.baseDatosDestino,
         coleccionDestino: this.coleccionDestino,

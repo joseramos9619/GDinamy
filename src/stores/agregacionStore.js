@@ -1,19 +1,12 @@
 import { defineStore } from "pinia";
 
 import { ejecutarAgregacion } from "@/services/mongo/agregacionService";
-import { obtenerBasesDatos, obtenerColecciones } from "@/services/mongo/conexionService";
+import { useContextoConexionStore } from "@/stores/contextoConexionStore";
 import { esJsonValido } from "@/utils/validadorJson";
 
 const LIMITE_DEFECTO = 200;
 
 const estadoFormulario = () => ({
-  conexionId: null,
-  uri: "",
-  basesDatos: [],
-  baseDatos: null,
-  colecciones: [],
-  coleccion: null,
-
   etapas: [""],
   limite: LIMITE_DEFECTO,
 
@@ -40,50 +33,7 @@ export const useAgregacionStore = defineStore("agregacionStore", {
       this.errorMensaje = "";
     },
 
-    reiniciarFormulario() {
-      Object.assign(this, estadoFormulario());
-    },
-
-    seleccionarConexion(perfil) {
-      this.reiniciarFormulario();
-      this.conexionId = perfil.id;
-      this.uri = perfil.uri;
-    },
-
-    async cargarBasesDatos() {
-      this.isLoading = true;
-      this._resetError();
-      try {
-        this.basesDatos = await obtenerBasesDatos(this.uri);
-        return { success: true, data: this.basesDatos };
-      } catch (err) {
-        this._setError(err);
-        return { success: false, error: this.errorMensaje };
-      } finally {
-        this.isLoading = false;
-      }
-    },
-
-    async seleccionarBaseDatos(nombreBase) {
-      this.baseDatos = nombreBase;
-      this.coleccion = null;
-      this.resultados = [];
-      this.truncado = false;
-      this.isLoading = true;
-      this._resetError();
-      try {
-        this.colecciones = await obtenerColecciones(this.uri, nombreBase);
-        return { success: true, data: this.colecciones };
-      } catch (err) {
-        this._setError(err);
-        return { success: false, error: this.errorMensaje };
-      } finally {
-        this.isLoading = false;
-      }
-    },
-
-    seleccionarColeccion(nombreColeccion) {
-      this.coleccion = nombreColeccion;
+    reiniciarParaNuevaColeccion() {
       this.etapas = [""];
       this.resultados = [];
       this.truncado = false;
@@ -102,6 +52,7 @@ export const useAgregacionStore = defineStore("agregacionStore", {
     },
 
     async ejecutar() {
+      const contexto = useContextoConexionStore();
       this._resetError();
 
       const etapasNoVacias = this.etapas.map((etapa) => etapa.trim()).filter(Boolean);
@@ -118,9 +69,9 @@ export const useAgregacionStore = defineStore("agregacionStore", {
         const pipeline = etapasNoVacias.map((etapa) => JSON.parse(etapa));
 
         const resultado = await ejecutarAgregacion({
-          uri: this.uri,
-          baseDatos: this.baseDatos,
-          coleccion: this.coleccion,
+          uri: contexto.uri,
+          baseDatos: contexto.baseDatos,
+          coleccion: contexto.coleccion,
           pipeline,
           limite: this.limite,
         });
