@@ -21,16 +21,23 @@
         />
 
         <template v-if="coleccion">
-          <v-text-field
-            v-model="filtroLocal"
-            label="Filtro (JSON, opcional)"
-            placeholder="{ &quot;estado&quot;: &quot;activo&quot; }"
-            append-inner-icon="mdi-magnify"
-            class="mt-2 fuente-datos"
-            :error-messages="errorFiltro"
-            @click:append-inner="handleBuscar"
-            @keyup.enter="handleBuscar"
-          />
+          <div class="d-flex align-center ga-1 mt-2">
+            <v-text-field
+              ref="filtroRef"
+              v-model="filtroLocal"
+              label="Filtro (JSON, opcional)"
+              placeholder="{ &quot;estado&quot;: &quot;activo&quot; }"
+              append-inner-icon="mdi-magnify"
+              class="fuente-datos flex-grow-1"
+              :error-messages="errorFiltro"
+              @click:append-inner="handleBuscar"
+              @keyup.enter="handleBuscar"
+            />
+            <AyudaOperadoresJson
+              variante="filtro"
+              @insertar="insertarEnFiltro"
+            />
+          </div>
 
           <v-text-field
             v-model="proyeccionLocal"
@@ -242,9 +249,10 @@
 </template>
 
 <script setup>
-import { computed, onMounted, reactive, ref, watch } from "vue";
+import { computed, nextTick, onMounted, reactive, ref, watch } from "vue";
 import { storeToRefs } from "pinia";
 
+import AyudaOperadoresJson from "@/components/comunes/AyudaOperadoresJson.vue";
 import SelectorContexto from "@/components/comunes/SelectorContexto.vue";
 import ValorJson from "@/components/comunes/ValorJson.vue";
 import { useConexionesStore } from "@/stores/conexionesStore";
@@ -274,6 +282,7 @@ const {
 
 const snackbar = reactive({ abierto: false, texto: "", color: "success" });
 
+const filtroRef = ref(null);
 const filtroLocal = ref("");
 const proyeccionLocal = ref("");
 const ordenCampoLocal = ref("");
@@ -348,6 +357,18 @@ const handleSeleccionarColeccion = (nombreColeccion) => {
 
 const handleBuscar = () => {
   store.cambiarFiltro(filtroLocal.value);
+};
+
+const insertarEnFiltro = (snippet) => {
+  const el = filtroRef.value;
+  const texto = filtroLocal.value;
+  const inicio = el?.selectionStart ?? texto.length;
+  const fin = el?.selectionEnd ?? texto.length;
+  filtroLocal.value = texto.slice(0, inicio) + snippet + texto.slice(fin);
+  nextTick(() => {
+    el?.focus();
+    el?.setSelectionRange(inicio + snippet.length, inicio + snippet.length);
+  });
 };
 
 const handleCambiarProyeccion = () => {

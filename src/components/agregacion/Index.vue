@@ -42,13 +42,21 @@
             class="d-flex ga-2 align-start mb-2"
           >
             <v-textarea
+              :ref="(el) => (camposRef.value[indice] = el)"
               v-model="etapas[indice]"
               :label="`Etapa ${indice + 1} (JSON)`"
               placeholder="{&quot;$match&quot;: {}}"
               rows="3"
               class="fuente-datos flex-grow-1"
               :error-messages="errorEtapa(indice)"
-            />
+            >
+              <template #append-inner>
+                <AyudaOperadoresJson
+                  variante="pipeline"
+                  @insertar="(snippet) => insertarEnEtapa(indice, snippet)"
+                />
+              </template>
+            </v-textarea>
 
             <v-btn
               icon="mdi-delete-outline"
@@ -139,9 +147,10 @@
 </template>
 
 <script setup>
-import { computed, onMounted, reactive, watch } from "vue";
+import { computed, nextTick, onMounted, reactive, ref, watch } from "vue";
 import { storeToRefs } from "pinia";
 
+import AyudaOperadoresJson from "@/components/comunes/AyudaOperadoresJson.vue";
 import SelectorContexto from "@/components/comunes/SelectorContexto.vue";
 import ValorJson from "@/components/comunes/ValorJson.vue";
 import { useAgregacionStore } from "@/stores/agregacionStore";
@@ -167,6 +176,8 @@ const {
 } = storeToRefs(store);
 
 const snackbar = reactive({ abierto: false, texto: "", color: "success" });
+
+const camposRef = ref([]);
 
 const itemsConexiones = computed(() =>
   perfiles.value.map((perfil) => ({ title: perfil.nombre, value: perfil.id })),
@@ -224,6 +235,18 @@ const handleEjecutar = async () => {
   snackbar.abierto = true;
 };
 
+const insertarEnEtapa = (indice, snippet) => {
+  const el = camposRef.value[indice];
+  const texto = etapas.value[indice];
+  const inicio = el?.selectionStart ?? texto.length;
+  const fin = el?.selectionEnd ?? texto.length;
+  etapas.value[indice] = texto.slice(0, inicio) + snippet + texto.slice(fin);
+  nextTick(() => {
+    el?.focus();
+    el?.setSelectionRange(inicio + snippet.length, inicio + snippet.length);
+  });
+};
+
 watch(
   () => coleccion.value,
   (nueva) => {
@@ -233,6 +256,14 @@ watch(
     }
   },
   { immediate: true },
+);
+
+watch(
+  () => etapas.value.length,
+  (nuevaLongitud) => {
+    camposRef.value.length = nuevaLongitud;
+  },
+  { flush: "post" },
 );
 
 onMounted(() => {
