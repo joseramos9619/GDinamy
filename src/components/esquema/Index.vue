@@ -84,11 +84,18 @@
         </template>
       </v-card-text>
     </v-card>
+
+    <v-snackbar
+      v-model="snackbar.abierto"
+      :color="snackbar.color"
+    >
+      {{ snackbar.texto }}
+    </v-snackbar>
   </v-container>
 </template>
 
 <script setup>
-import { computed, onMounted } from "vue";
+import { computed, onMounted, reactive } from "vue";
 import { storeToRefs } from "pinia";
 
 import { useConexionesStore } from "@/stores/conexionesStore";
@@ -112,6 +119,8 @@ const {
   isError,
   errorMensaje,
 } = storeToRefs(store);
+
+const snackbar = reactive({ abierto: false, texto: "", color: "success" });
 
 const itemsConexiones = computed(() =>
   perfiles.value.map((perfil) => ({ title: perfil.nombre, value: perfil.id })),
@@ -158,8 +167,11 @@ const handleSeleccionarColeccion = (nombreColeccion) => {
   store.seleccionarColeccion(nombreColeccion);
 };
 
-const handleAnalizar = () => {
-  store.analizar();
+const handleAnalizar = async () => {
+  const resultado = await store.analizar();
+  snackbar.texto = resultado.success ? "Esquema analizado" : resultado.error;
+  snackbar.color = resultado.success ? "success" : "error";
+  snackbar.abierto = true;
 };
 
 onMounted(() => {

@@ -96,6 +96,7 @@
             v-model="nombreTexto"
             label="Nombre (opcional)"
             class="mt-2"
+            @keyup.enter="handleCrearIndice"
           />
 
           <v-checkbox

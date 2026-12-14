@@ -87,6 +87,7 @@
           persistent-hint
           clearable
           class="mt-2"
+          @keyup.enter="puedeComparar && handleComparar()"
         />
 
         <v-alert

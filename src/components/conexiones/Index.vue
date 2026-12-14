@@ -17,6 +17,7 @@
       <ListaConexiones
         :perfiles="perfiles"
         :probando="probando"
+        @crear="handleAbrirCrear"
         @editar="handleEditar"
         @eliminar="handleEliminar"
         @probar="handleProbar"
@@ -39,6 +40,33 @@
       </v-card>
     </v-dialog>
 
+    <v-dialog
+      v-model="confirmarEliminarAbierto"
+      max-width="420"
+    >
+      <v-card>
+        <v-card-title>Eliminar conexión</v-card-title>
+        <v-card-text>
+          ¿Confirmás eliminar la conexión <strong>{{ perfilAEliminar?.nombre }}</strong>? Esta
+          acción no se puede deshacer.
+        </v-card-text>
+        <v-card-actions class="justify-end">
+          <v-btn
+            variant="text"
+            @click="confirmarEliminarAbierto = false"
+          >
+            Cancelar
+          </v-btn>
+          <v-btn
+            color="error"
+            @click="handleConfirmarEliminar"
+          >
+            Confirmar
+          </v-btn>
+        </v-card-actions>
+      </v-card>
+    </v-dialog>
+
     <v-snackbar
       v-model="snackbar.abierto"
       :color="snackbar.color"
@@ -49,7 +77,7 @@
 </template>
 
 <script setup>
-import { onMounted, reactive, ref } from "vue";
+import { computed, onMounted, reactive, ref } from "vue";
 import { storeToRefs } from "pinia";
 
 import { useConexionesStore } from "@/stores/conexionesStore";
@@ -62,6 +90,12 @@ const { perfiles, probando } = storeToRefs(store);
 const mostrarFormulario = ref(false);
 const perfilEditando = ref(null);
 const snackbar = reactive({ abierto: false, texto: "", color: "success" });
+const confirmarEliminarAbierto = ref(false);
+const perfilAEliminarId = ref(null);
+
+const perfilAEliminar = computed(() =>
+  perfiles.value.find((perfil) => perfil.id === perfilAEliminarId.value),
+);
 
 const notificar = (texto, color = "success") => {
   snackbar.texto = texto;
@@ -92,8 +126,14 @@ const handleGuardar = async (perfil) => {
   }
 };
 
-const handleEliminar = async (id) => {
-  const resultado = await store.quitarPerfil(id);
+const handleEliminar = (id) => {
+  perfilAEliminarId.value = id;
+  confirmarEliminarAbierto.value = true;
+};
+
+const handleConfirmarEliminar = async () => {
+  const resultado = await store.quitarPerfil(perfilAEliminarId.value);
+  confirmarEliminarAbierto.value = false;
   notificar(resultado.success ? "Conexión eliminada" : resultado.error, resultado.success ? "success" : "error");
 };
 

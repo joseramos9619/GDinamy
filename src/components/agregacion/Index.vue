@@ -86,6 +86,7 @@
             hint="Entre 1 y 500 (por defecto 200)"
             persistent-hint
             class="mt-4"
+            @keyup.enter="handleEjecutar"
           />
 
           <div class="d-flex justify-end mt-4">
@@ -139,11 +140,18 @@
         </template>
       </v-card-text>
     </v-card>
+
+    <v-snackbar
+      v-model="snackbar.abierto"
+      :color="snackbar.color"
+    >
+      {{ snackbar.texto }}
+    </v-snackbar>
   </v-container>
 </template>
 
 <script setup>
-import { computed, onMounted } from "vue";
+import { computed, onMounted, reactive } from "vue";
 import { storeToRefs } from "pinia";
 
 import { useAgregacionStore } from "@/stores/agregacionStore";
@@ -169,6 +177,8 @@ const {
   isError,
   errorMensaje,
 } = storeToRefs(store);
+
+const snackbar = reactive({ abierto: false, texto: "", color: "success" });
 
 const itemsConexiones = computed(() =>
   perfiles.value.map((perfil) => ({ title: perfil.nombre, value: perfil.id })),
@@ -225,8 +235,11 @@ const handleSeleccionarColeccion = (nombreColeccion) => {
   store.seleccionarColeccion(nombreColeccion);
 };
 
-const handleEjecutar = () => {
-  store.ejecutar();
+const handleEjecutar = async () => {
+  const resultado = await store.ejecutar();
+  snackbar.texto = resultado.success ? "Agregación ejecutada" : resultado.error;
+  snackbar.color = resultado.success ? "success" : "error";
+  snackbar.abierto = true;
 };
 
 onMounted(() => {

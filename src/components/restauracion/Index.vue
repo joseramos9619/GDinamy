@@ -22,6 +22,7 @@
           <RenombrarBaseDatos
             v-model:base-datos-origen="baseDatosOrigen"
             v-model:restaurar-como="restaurarComo"
+            @enter="handleEnterRenombrar"
           />
 
           <SelectorColeccionesRestore
@@ -123,6 +124,10 @@ const handleIniciar = async () => {
   snackbar.texto = resultado.success ? "Restauración completada" : resultado.error;
   snackbar.color = resultado.success ? "success" : "error";
   snackbar.abierto = true;
+};
+
+const handleEnterRenombrar = () => {
+  if (puedeIniciar.value) handleIniciar();
 };
 
 onMounted(() => {

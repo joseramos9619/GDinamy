@@ -45,6 +45,7 @@
           append-inner-icon="mdi-folder-open"
           class="mt-4 fuente-datos"
           @click:append-inner="store.elegirDestino"
+          @keyup.enter="puedeIniciar && handleIniciar()"
         />
 
         <v-alert
