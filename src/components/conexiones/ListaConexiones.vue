@@ -32,6 +32,16 @@
       <v-list-item-title class="text-medium-emphasis">
         No hay conexiones guardadas todavía.
       </v-list-item-title>
+
+      <template #append>
+        <v-btn
+          color="primary"
+          prepend-icon="mdi-plus"
+          @click="emit('crear')"
+        >
+          Nueva conexión
+        </v-btn>
+      </template>
     </v-list-item>
   </v-list>
 </template>
@@ -42,5 +52,5 @@ defineProps({
   probando: { type: Object, default: () => ({}) },
 });
 
-const emit = defineEmits(["editar", "eliminar", "probar"]);
+const emit = defineEmits(["crear", "editar", "eliminar", "probar"]);
 </script>

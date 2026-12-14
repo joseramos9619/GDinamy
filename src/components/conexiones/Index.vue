@@ -17,6 +17,7 @@
       <ListaConexiones
         :perfiles="perfiles"
         :probando="probando"
+        @crear="handleAbrirCrear"
         @editar="handleEditar"
         @eliminar="handleEliminar"
         @probar="handleProbar"
