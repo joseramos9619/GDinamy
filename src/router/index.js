@@ -47,6 +47,11 @@ const routes = [
     name: "esquema",
     component: () => import("@/components/esquema/Index.vue"),
   },
+  {
+    path: "/agregacion",
+    name: "agregacion",
+    component: () => import("@/components/agregacion/Index.vue"),
+  },
 ];
 
 const router = createRouter({
