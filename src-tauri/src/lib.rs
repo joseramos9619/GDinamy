@@ -5,6 +5,13 @@ mod sidecar;
 mod state;
 
 use commands::conexion::{list_collections, list_databases, test_connection};
+use commands::documentos::{
+    actualizar_documento, buscar_documentos, eliminar_documento, insertar_documento,
+};
+use commands::esquema::inferir_esquema;
+use commands::exportacion::run_export;
+use commands::importacion::run_import;
+use commands::indices::{crear_indice, eliminar_indice, listar_indices};
 use commands::respaldo::run_backup;
 use commands::restauracion::run_restore;
 use state::AppState;
@@ -22,6 +29,16 @@ pub fn run() {
             list_collections,
             run_backup,
             run_restore,
+            run_import,
+            run_export,
+            buscar_documentos,
+            insertar_documento,
+            actualizar_documento,
+            eliminar_documento,
+            listar_indices,
+            crear_indice,
+            eliminar_indice,
+            inferir_esquema,
         ])
         .run(tauri::generate_context!())
         .expect("error while running tauri application");

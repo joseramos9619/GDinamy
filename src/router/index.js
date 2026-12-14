@@ -22,6 +22,31 @@ const routes = [
     name: "historial",
     component: () => import("@/components/historial/Index.vue"),
   },
+  {
+    path: "/importacion",
+    name: "importacion",
+    component: () => import("@/components/importacion/Index.vue"),
+  },
+  {
+    path: "/exportacion",
+    name: "exportacion",
+    component: () => import("@/components/exportacion/Index.vue"),
+  },
+  {
+    path: "/explorador",
+    name: "explorador",
+    component: () => import("@/components/explorador/Index.vue"),
+  },
+  {
+    path: "/indices",
+    name: "indices",
+    component: () => import("@/components/indices/Index.vue"),
+  },
+  {
+    path: "/esquema",
+    name: "esquema",
+    component: () => import("@/components/esquema/Index.vue"),
+  },
 ];
 
 const router = createRouter({

@@ -43,6 +43,11 @@
 const navegacion = [
   { to: "/respaldos", titulo: "Respaldos", icono: "mdi-database-export" },
   { to: "/restauracion", titulo: "Restauración", icono: "mdi-database-import" },
+  { to: "/importacion", titulo: "Importación", icono: "mdi-file-import-outline" },
+  { to: "/exportacion", titulo: "Exportación", icono: "mdi-file-export-outline" },
+  { to: "/explorador", titulo: "Explorador", icono: "mdi-database-search-outline" },
+  { to: "/indices", titulo: "Índices", icono: "mdi-key-outline" },
+  { to: "/esquema", titulo: "Esquema", icono: "mdi-table-eye" },
   { to: "/conexiones", titulo: "Conexiones", icono: "mdi-server-network" },
   { to: "/historial", titulo: "Historial", icono: "mdi-history" },
 ];
