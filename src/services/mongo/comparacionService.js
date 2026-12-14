@@ -10,13 +10,15 @@ export const compararColecciones = async ({
   limite,
 }) =>
   invocar("comparar_colecciones", {
-    uriOrigen,
-    baseDatosOrigen,
-    coleccionOrigen,
-    uriDestino,
-    baseDatosDestino,
-    coleccionDestino,
-    limite,
+    parametros: {
+      uriOrigen,
+      baseDatosOrigen,
+      coleccionOrigen,
+      uriDestino,
+      baseDatosDestino,
+      coleccionDestino,
+      limite,
+    },
   });
 
 export const aplicarSincronizacion = async ({
@@ -24,4 +26,7 @@ export const aplicarSincronizacion = async ({
   baseDatosDestino,
   coleccionDestino,
   operaciones,
-}) => invocar("aplicar_sincronizacion", { uriDestino, baseDatosDestino, coleccionDestino, operaciones });
+}) =>
+  invocar("aplicar_sincronizacion", {
+    parametros: { uriDestino, baseDatosDestino, coleccionDestino, operaciones },
+  });
