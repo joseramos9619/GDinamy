@@ -1,3 +1,4 @@
+pub mod agregacion;
 pub mod conexion;
 pub mod documentos;
 pub mod esquema;
