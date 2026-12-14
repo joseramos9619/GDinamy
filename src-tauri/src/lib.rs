@@ -8,6 +8,7 @@ use commands::conexion::{list_collections, list_databases, test_connection};
 use commands::documentos::{
     actualizar_documento, buscar_documentos, eliminar_documento, insertar_documento,
 };
+use commands::esquema::inferir_esquema;
 use commands::exportacion::run_export;
 use commands::importacion::run_import;
 use commands::indices::{crear_indice, eliminar_indice, listar_indices};
@@ -37,6 +38,7 @@ pub fn run() {
             listar_indices,
             crear_indice,
             eliminar_indice,
+            inferir_esquema,
         ])
         .run(tauri::generate_context!())
         .expect("error while running tauri application");
