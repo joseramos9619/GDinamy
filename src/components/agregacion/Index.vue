@@ -42,7 +42,7 @@
             class="d-flex ga-2 align-start mb-2"
           >
             <v-textarea
-              :ref="(el) => (camposRef.value[indice] = el)"
+              :ref="(el) => (camposRef[indice] = el)"
               v-model="etapas[indice]"
               :label="`Etapa ${indice + 1} (JSON)`"
               placeholder="{&quot;$match&quot;: {}}"
