@@ -5,17 +5,10 @@ import {
   eliminarIndice as eliminarIndiceRemoto,
   listarIndices,
 } from "@/services/mongo/indicesService";
-import { obtenerBasesDatos, obtenerColecciones } from "@/services/mongo/conexionService";
+import { useContextoConexionStore } from "@/stores/contextoConexionStore";
 import { esJsonValido, esObjetoJsonVacio } from "@/utils/validadorJson";
 
 const estadoFormulario = () => ({
-  conexionId: null,
-  uri: "",
-  basesDatos: [],
-  baseDatos: null,
-  colecciones: [],
-  coleccion: null,
-
   indices: [],
 
   clavesTexto: "",
@@ -42,60 +35,19 @@ export const useIndicesStore = defineStore("indicesStore", {
       this.errorMensaje = "";
     },
 
-    reiniciarFormulario() {
+    reiniciarParaNuevaColeccion() {
       Object.assign(this, estadoFormulario());
     },
 
-    seleccionarConexion(perfil) {
-      this.reiniciarFormulario();
-      this.conexionId = perfil.id;
-      this.uri = perfil.uri;
-    },
-
-    async cargarBasesDatos() {
-      this.isLoading = true;
-      this._resetError();
-      try {
-        this.basesDatos = await obtenerBasesDatos(this.uri);
-        return { success: true, data: this.basesDatos };
-      } catch (err) {
-        this._setError(err);
-        return { success: false, error: this.errorMensaje };
-      } finally {
-        this.isLoading = false;
-      }
-    },
-
-    async seleccionarBaseDatos(nombreBase) {
-      this.baseDatos = nombreBase;
-      this.coleccion = null;
-      this.indices = [];
-      this.isLoading = true;
-      this._resetError();
-      try {
-        this.colecciones = await obtenerColecciones(this.uri, nombreBase);
-        return { success: true, data: this.colecciones };
-      } catch (err) {
-        this._setError(err);
-        return { success: false, error: this.errorMensaje };
-      } finally {
-        this.isLoading = false;
-      }
-    },
-
-    async seleccionarColeccion(nombreColeccion) {
-      this.coleccion = nombreColeccion;
-      return this.cargarIndices();
-    },
-
     async cargarIndices() {
+      const contexto = useContextoConexionStore();
       this.isLoading = true;
       this._resetError();
       try {
         this.indices = await listarIndices({
-          uri: this.uri,
-          baseDatos: this.baseDatos,
-          coleccion: this.coleccion,
+          uri: contexto.uri,
+          baseDatos: contexto.baseDatos,
+          coleccion: contexto.coleccion,
         });
         return { success: true, data: this.indices };
       } catch (err) {
@@ -107,6 +59,7 @@ export const useIndicesStore = defineStore("indicesStore", {
     },
 
     async crearIndice() {
+      const contexto = useContextoConexionStore();
       this._resetError();
 
       if (!esJsonValido(this.clavesTexto) || !this.clavesTexto.trim()) {
@@ -125,9 +78,9 @@ export const useIndicesStore = defineStore("indicesStore", {
         const nombre = this.nombreTexto.trim() ? this.nombreTexto.trim() : null;
 
         await crearIndiceRemoto({
-          uri: this.uri,
-          baseDatos: this.baseDatos,
-          coleccion: this.coleccion,
+          uri: contexto.uri,
+          baseDatos: contexto.baseDatos,
+          coleccion: contexto.coleccion,
           claves,
           unico: this.unico,
           nombre,
@@ -148,13 +101,14 @@ export const useIndicesStore = defineStore("indicesStore", {
     },
 
     async eliminarIndice(nombre) {
+      const contexto = useContextoConexionStore();
       this._resetError();
       this.isLoading = true;
       try {
         await eliminarIndiceRemoto({
-          uri: this.uri,
-          baseDatos: this.baseDatos,
-          coleccion: this.coleccion,
+          uri: contexto.uri,
+          baseDatos: contexto.baseDatos,
+          coleccion: contexto.coleccion,
           nombre,
         });
 

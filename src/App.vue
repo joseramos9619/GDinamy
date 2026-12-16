@@ -31,6 +31,29 @@
           rounded="lg"
         />
       </v-list>
+
+      <template #append>
+        <v-list
+          nav
+          class="barra-lateral__nav"
+        >
+          <v-list-item
+            to="/acerca-de"
+            prepend-icon="mdi-information-outline"
+            title="Acerca de"
+            rounded="lg"
+          />
+        </v-list>
+
+        <div class="barra-lateral__footer">
+          <div>© {{ anioCreacion }} GDinamy · v{{ version }}</div>
+          <a
+            href="#"
+            class="barra-lateral__autor"
+            @click.prevent="handleAbrirPerfilAutor"
+          >{{ autor }}</a>
+        </div>
+      </template>
     </v-navigation-drawer>
 
     <v-main>
@@ -40,6 +63,13 @@
 </template>
 
 <script setup>
+import { onMounted, ref } from "vue";
+import { getVersion } from "@tauri-apps/api/app";
+import { open } from "@tauri-apps/plugin-shell";
+
+import { useContextoConexionStore } from "@/stores/contextoConexionStore";
+import { anioCreacion, autor, urlPerfilAutor } from "@/utils/infoApp";
+
 const navegacion = [
   { to: "/respaldos", titulo: "Respaldos", icono: "mdi-database-export" },
   { to: "/restauracion", titulo: "Restauración", icono: "mdi-database-import" },
@@ -48,9 +78,20 @@ const navegacion = [
   { to: "/explorador", titulo: "Explorador", icono: "mdi-database-search-outline" },
   { to: "/indices", titulo: "Índices", icono: "mdi-key-outline" },
   { to: "/esquema", titulo: "Esquema", icono: "mdi-table-eye" },
+  { to: "/agregacion", titulo: "Agregación", icono: "mdi-source-branch" },
+  { to: "/comparacion", titulo: "Comparación", icono: "mdi-compare-horizontal" },
   { to: "/conexiones", titulo: "Conexiones", icono: "mdi-server-network" },
   { to: "/historial", titulo: "Historial", icono: "mdi-history" },
 ];
+
+const version = ref("");
+
+const handleAbrirPerfilAutor = () => open(urlPerfilAutor);
+
+onMounted(async () => {
+  version.value = await getVersion();
+  useContextoConexionStore().restaurarContexto();
+});
 </script>
 
 <style scoped>
@@ -86,5 +127,21 @@ const navegacion = [
 
 .barra-lateral__nav :deep(.v-list-item) {
   margin-block: 2px;
+}
+
+.barra-lateral__footer {
+  padding: 12px 20px 18px;
+  font-size: 0.7rem;
+  line-height: 1.5;
+  color: rgba(231, 236, 234, 0.6);
+}
+
+.barra-lateral__autor {
+  color: inherit;
+  text-decoration: none;
+}
+
+.barra-lateral__autor:hover {
+  text-decoration: underline;
 }
 </style>

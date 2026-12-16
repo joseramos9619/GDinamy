@@ -6,43 +6,38 @@
 
     <v-card>
       <v-card-text>
-        <v-select
-          v-model="conexionId"
-          :items="itemsConexiones"
-          label="Conexión"
-          @update:model-value="handleSeleccionarConexion"
+        <SelectorContexto
+          :conexion-id="conexionId"
+          :uri="uri"
+          :bases-datos="basesDatos"
+          :base-datos="baseDatos"
+          :colecciones="colecciones"
+          :coleccion="coleccion"
+          :loading="contexto.isLoading"
+          :items-conexiones="itemsConexiones"
+          @seleccionar-conexion="handleSeleccionarConexion"
+          @seleccionar-base-datos="handleSeleccionarBaseDatos"
+          @seleccionar-coleccion="handleSeleccionarColeccion"
         />
 
-        <template v-if="uri">
-          <v-select
-            :model-value="baseDatos"
-            :items="itemsBasesDatos"
-            :loading="isLoading"
-            label="Base de datos"
-            @update:model-value="handleSeleccionarBaseDatos"
-          />
-
-          <v-select
-            :model-value="coleccion"
-            :items="colecciones"
-            :loading="isLoading"
-            :disabled="!baseDatos"
-            label="Colección"
-            @update:model-value="handleSeleccionarColeccion"
-          />
-        </template>
-
         <template v-if="coleccion">
-          <v-text-field
-            v-model="filtroLocal"
-            label="Filtro (JSON, opcional)"
-            placeholder="{ &quot;estado&quot;: &quot;activo&quot; }"
-            append-inner-icon="mdi-magnify"
-            class="mt-2 fuente-datos"
-            :error-messages="errorFiltro"
-            @click:append-inner="handleBuscar"
-            @keyup.enter="handleBuscar"
-          />
+          <div class="d-flex align-center ga-1 mt-2">
+            <v-text-field
+              ref="filtroRef"
+              v-model="filtroLocal"
+              label="Filtro (JSON, opcional)"
+              placeholder="{ &quot;estado&quot;: &quot;activo&quot; }"
+              append-inner-icon="mdi-magnify"
+              class="fuente-datos flex-grow-1"
+              :error-messages="errorFiltro"
+              @click:append-inner="handleBuscar"
+              @keyup.enter="handleBuscar"
+            />
+            <AyudaOperadoresJson
+              variante="filtro"
+              @insertar="insertarEnFiltro"
+            />
+          </div>
 
           <v-text-field
             v-model="proyeccionLocal"
@@ -145,7 +140,7 @@
               :key="campo"
               #[`item.${campo}`]="{ item }"
             >
-              {{ formatearCelda(item[campo]) }}
+              <ValorJson :valor="item[campo]" />
             </template>
 
             <template #[`item.acciones`]="{ item }">
@@ -254,24 +249,25 @@
 </template>
 
 <script setup>
-import { computed, onMounted, reactive, ref, watch } from "vue";
+import { computed, nextTick, onMounted, reactive, ref, watch } from "vue";
 import { storeToRefs } from "pinia";
 
+import AyudaOperadoresJson from "@/components/comunes/AyudaOperadoresJson.vue";
+import SelectorContexto from "@/components/comunes/SelectorContexto.vue";
+import ValorJson from "@/components/comunes/ValorJson.vue";
 import { useConexionesStore } from "@/stores/conexionesStore";
+import { useContextoConexionStore } from "@/stores/contextoConexionStore";
 import { useExploradorStore } from "@/stores/explorador";
 import { esJsonValido } from "@/utils/validadorJson";
 
 const conexionesStore = useConexionesStore();
 const { perfiles } = storeToRefs(conexionesStore);
 
+const contexto = useContextoConexionStore();
+const { conexionId, uri, basesDatos, baseDatos, colecciones, coleccion } = storeToRefs(contexto);
+
 const store = useExploradorStore();
 const {
-  conexionId,
-  uri,
-  basesDatos,
-  baseDatos,
-  colecciones,
-  coleccion,
   proyeccionTexto,
   pagina,
   tamanoPagina,
@@ -286,6 +282,7 @@ const {
 
 const snackbar = reactive({ abierto: false, texto: "", color: "success" });
 
+const filtroRef = ref(null);
 const filtroLocal = ref("");
 const proyeccionLocal = ref("");
 const ordenCampoLocal = ref("");
@@ -296,10 +293,6 @@ const confirmarEliminarAbierto = ref(false);
 
 const itemsConexiones = computed(() =>
   perfiles.value.map((perfil) => ({ title: perfil.nombre, value: perfil.id })),
-);
-
-const itemsBasesDatos = computed(() =>
-  basesDatos.value.map((base) => ({ title: base.nombre, value: base.nombre })),
 );
 
 const errorFiltro = computed(() => (esJsonValido(filtroLocal.value) ? "" : "JSON inválido"));
@@ -348,28 +341,34 @@ const formatearId = (id) => {
   return String(id);
 };
 
-const formatearCelda = (valor) => (valor && typeof valor === "object" ? JSON.stringify(valor) : valor);
-
 const handleSeleccionarConexion = (id) => {
   const perfil = perfiles.value.find((p) => p.id === id);
-  if (perfil) store.seleccionarConexion(perfil);
-  store.cargarBasesDatos();
+  if (perfil) contexto.seleccionarConexion(perfil);
+  contexto.cargarBasesDatos();
 };
 
 const handleSeleccionarBaseDatos = (nombreBase) => {
-  store.seleccionarBaseDatos(nombreBase);
+  contexto.seleccionarBaseDatos(nombreBase);
 };
 
 const handleSeleccionarColeccion = (nombreColeccion) => {
-  filtroLocal.value = "";
-  proyeccionLocal.value = "";
-  ordenCampoLocal.value = "";
-  ordenAscendenteLocal.value = true;
-  store.seleccionarColeccion(nombreColeccion);
+  contexto.seleccionarColeccion(nombreColeccion);
 };
 
 const handleBuscar = () => {
   store.cambiarFiltro(filtroLocal.value);
+};
+
+const insertarEnFiltro = (snippet) => {
+  const el = filtroRef.value;
+  const texto = filtroLocal.value;
+  const inicio = el?.selectionStart ?? texto.length;
+  const fin = el?.selectionEnd ?? texto.length;
+  filtroLocal.value = texto.slice(0, inicio) + snippet + texto.slice(fin);
+  nextTick(() => {
+    el?.focus();
+    el?.setSelectionRange(inicio + snippet.length, inicio + snippet.length);
+  });
 };
 
 const handleCambiarProyeccion = () => {
@@ -435,6 +434,21 @@ watch(dialogoAbierto, (abierto) => {
     bufferEditor.value = "";
   }
 });
+
+watch(
+  () => coleccion.value,
+  (nueva) => {
+    if (nueva) {
+      store.reiniciarParaNuevaColeccion();
+      filtroLocal.value = "";
+      proyeccionLocal.value = "";
+      ordenCampoLocal.value = "";
+      ordenAscendenteLocal.value = true;
+      store.buscar();
+    }
+  },
+  { immediate: true },
+);
 
 onMounted(() => {
   conexionesStore.cargarPerfiles();

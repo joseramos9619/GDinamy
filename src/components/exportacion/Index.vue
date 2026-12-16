@@ -57,13 +57,9 @@
             />
           </template>
 
-          <v-textarea
+          <EditorQueryJson
             v-model="consultaTexto"
-            label="Filtro (JSON, opcional)"
-            placeholder="{ &quot;estado&quot;: &quot;activo&quot; }"
-            rows="3"
             class="mt-2"
-            :error-messages="errorConsulta"
           />
 
           <v-text-field
@@ -73,6 +69,7 @@
             append-inner-icon="mdi-file-export-outline"
             class="mt-2 fuente-datos"
             @click:append-inner="store.elegirArchivo"
+            @keyup.enter="puedeIniciar && handleIniciar()"
           />
 
           <v-alert
@@ -120,9 +117,9 @@ import { storeToRefs } from "pinia";
 
 import { useConexionesStore } from "@/stores/conexionesStore";
 import { useExportacionStore } from "@/stores/exportacionStore";
-import { esJsonValido } from "@/utils/validadorJson";
 import { formatoBytes } from "@/utils/formatoBytes";
 import ConsolaProgreso from "@/components/comunes/ConsolaProgreso.vue";
+import EditorQueryJson from "@/components/comunes/EditorQueryJson.vue";
 
 const conexionesStore = useConexionesStore();
 const { perfiles } = storeToRefs(conexionesStore);
@@ -167,8 +164,6 @@ const errorCampos = computed(() =>
     ? "Indicá al menos un campo para exportar a CSV"
     : "",
 );
-
-const errorConsulta = computed(() => (esJsonValido(consultaTexto.value) ? "" : "JSON inválido"));
 
 const handleSeleccionarConexion = (id) => {
   const perfil = perfiles.value.find((p) => p.id === id);

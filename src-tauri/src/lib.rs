@@ -4,6 +4,8 @@ mod mongo;
 mod sidecar;
 mod state;
 
+use commands::agregacion::ejecutar_agregacion;
+use commands::comparacion::{aplicar_sincronizacion, comparar_colecciones};
 use commands::conexion::{list_collections, list_databases, test_connection};
 use commands::documentos::{
     actualizar_documento, buscar_documentos, eliminar_documento, insertar_documento,
@@ -39,6 +41,9 @@ pub fn run() {
             crear_indice,
             eliminar_indice,
             inferir_esquema,
+            ejecutar_agregacion,
+            comparar_colecciones,
+            aplicar_sincronizacion,
         ])
         .run(tauri::generate_context!())
         .expect("error while running tauri application");

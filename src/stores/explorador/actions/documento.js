@@ -3,6 +3,7 @@ import {
   eliminarDocumento as eliminarDocumentoRemoto,
   insertarDocumento,
 } from "@/services/mongo/documentosService";
+import { useContextoConexionStore } from "@/stores/contextoConexionStore";
 import { esJsonValido } from "@/utils/validadorJson";
 
 export default {
@@ -25,6 +26,7 @@ export default {
   },
 
   async guardarDocumentoEditando(texto) {
+    const contexto = useContextoConexionStore();
     this._resetError();
 
     if (!esJsonValido(texto)) {
@@ -38,16 +40,16 @@ export default {
 
       if (this.esDocumentoNuevo) {
         await insertarDocumento({
-          uri: this.uri,
-          baseDatos: this.baseDatos,
-          coleccion: this.coleccion,
+          uri: contexto.uri,
+          baseDatos: contexto.baseDatos,
+          coleccion: contexto.coleccion,
           documento,
         });
       } else {
         await actualizarDocumento({
-          uri: this.uri,
-          baseDatos: this.baseDatos,
-          coleccion: this.coleccion,
+          uri: contexto.uri,
+          baseDatos: contexto.baseDatos,
+          coleccion: contexto.coleccion,
           id: this.documentoOriginal?._id,
           documento,
         });
@@ -65,13 +67,14 @@ export default {
   },
 
   async eliminarDocumento(doc) {
+    const contexto = useContextoConexionStore();
     this._resetError();
     this.isLoading = true;
     try {
       await eliminarDocumentoRemoto({
-        uri: this.uri,
-        baseDatos: this.baseDatos,
-        coleccion: this.coleccion,
+        uri: contexto.uri,
+        baseDatos: contexto.baseDatos,
+        coleccion: contexto.coleccion,
         id: doc._id,
       });
 

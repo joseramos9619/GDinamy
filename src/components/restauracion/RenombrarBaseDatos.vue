@@ -6,6 +6,7 @@
       class="fuente-datos"
       :error-messages="errorBaseDatosOrigen"
       @update:model-value="emit('update:baseDatosOrigen', $event)"
+      @keyup.enter="emit('enter')"
     />
 
     <v-text-field
@@ -14,6 +15,7 @@
       class="fuente-datos"
       :error-messages="errorRestaurarComo"
       @update:model-value="emit('update:restaurarComo', $event)"
+      @keyup.enter="emit('enter')"
     />
 
     <p class="text-caption text-medium-emphasis">
@@ -30,7 +32,7 @@ const props = defineProps({
   restaurarComo: { type: String, default: "" },
 });
 
-const emit = defineEmits(["update:baseDatosOrigen", "update:restaurarComo"]);
+const emit = defineEmits(["enter", "update:baseDatosOrigen", "update:restaurarComo"]);
 
 const tieneBaseDatosOrigen = computed(() => !!props.baseDatosOrigen?.trim());
 const tieneRestaurarComo = computed(() => !!props.restaurarComo?.trim());

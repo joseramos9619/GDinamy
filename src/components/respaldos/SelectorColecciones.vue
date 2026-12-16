@@ -27,7 +27,7 @@
 </template>
 
 <script setup>
-import EditorQueryJson from "./EditorQueryJson.vue";
+import EditorQueryJson from "@/components/comunes/EditorQueryJson.vue";
 
 defineProps({
   colecciones: { type: Array, default: () => [] },

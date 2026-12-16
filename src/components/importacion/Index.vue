@@ -37,6 +37,7 @@
             append-inner-icon="mdi-file-import-outline"
             class="mt-2 fuente-datos"
             @click:append-inner="store.elegirArchivo"
+            @keyup.enter="puedeIniciar && handleIniciar()"
           />
 
           <v-select

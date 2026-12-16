@@ -8,12 +8,14 @@ vi.mock("@/services/mongo/esquemaService", () => ({
 import { inferirEsquema } from "@/services/mongo/esquemaService";
 
 import { useEsquemaStore } from "@/stores/esquemaStore";
+import { useContextoConexionStore } from "@/stores/contextoConexionStore";
 
 const prepararStore = () => {
   const store = useEsquemaStore();
-  store.uri = "mongodb://localhost:27017";
-  store.baseDatos = "gdinamy_test";
-  store.coleccion = "usuarios";
+  const contexto = useContextoConexionStore();
+  contexto.uri = "mongodb://localhost:27017";
+  contexto.baseDatos = "gdinamy_test";
+  contexto.coleccion = "usuarios";
   return store;
 };
 
@@ -61,38 +63,29 @@ describe("useEsquemaStore - analizar", () => {
   });
 });
 
-describe("useEsquemaStore - seleccionarColeccion", () => {
+describe("useEsquemaStore - reiniciarParaNuevaColeccion", () => {
   beforeEach(() => {
     setActivePinia(createPinia());
     vi.clearAllMocks();
   });
 
-  it("dispara automáticamente el análisis de la colección seleccionada", async () => {
-    const campos = [
-      {
-        nombre: "email",
-        tipos: [{ tipo: "String", conteo: 50 }],
-        presentes: 50,
-        nulos: 2,
-      },
-    ];
-    inferirEsquema.mockResolvedValue({ campos, documentosMuestreados: 50 });
+  it("resetea campos/documentosMuestreados pero preserva tamanoMuestra y el contexto compartido", () => {
+    const store = prepararStore();
+    const contexto = useContextoConexionStore();
 
-    const store = useEsquemaStore();
-    store.uri = "mongodb://localhost:27017";
-    store.baseDatos = "gdinamy_test";
+    store.tamanoMuestra = 500;
+    store.campos = [{ nombre: "email", tipos: [], presentes: 10, nulos: 0 }];
+    store.documentosMuestreados = 10;
 
-    const resultado = await store.seleccionarColeccion("usuarios");
+    store.reiniciarParaNuevaColeccion();
 
-    expect(store.coleccion).toBe("usuarios");
-    expect(resultado.success).toBe(true);
-    expect(inferirEsquema).toHaveBeenCalledWith({
-      uri: "mongodb://localhost:27017",
-      baseDatos: "gdinamy_test",
-      coleccion: "usuarios",
-      tamanoMuestra: 100,
-    });
-    expect(store.campos).toEqual(campos);
-    expect(store.documentosMuestreados).toBe(50);
+    expect(store.campos).toEqual([]);
+    expect(store.documentosMuestreados).toBe(0);
+    expect(store.tamanoMuestra).toBe(500);
+
+    // El contexto compartido no vive en este store: no debe verse afectado.
+    expect(contexto.uri).toBe("mongodb://localhost:27017");
+    expect(contexto.baseDatos).toBe("gdinamy_test");
+    expect(contexto.coleccion).toBe("usuarios");
   });
 });
