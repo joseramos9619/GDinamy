@@ -7,6 +7,7 @@ set -euo pipefail
 VERSION="${MONGODB_TOOLS_VERSION:-100.14.0}"
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 BIN_DIR="$ROOT_DIR/src-tauri/binaries"
+LICENSE_DIR="$ROOT_DIR/licencias/mongodb-database-tools"
 TMP_DIR="$(mktemp -d)"
 trap 'rm -rf "$TMP_DIR"' EXIT
 
@@ -23,6 +24,10 @@ download_linux() {
   local extract_dir="$TMP_DIR/linux"
   mkdir -p "$extract_dir"
   tar -xzf "$archive" -C "$extract_dir" --strip-components=1
+
+  # Apache 2.0 exige redistribuir la licencia y los avisos junto con los binarios.
+  mkdir -p "$LICENSE_DIR"
+  cp "$extract_dir/LICENSE.md" "$extract_dir/THIRD-PARTY-NOTICES" "$LICENSE_DIR/"
 
   for tool in "${TOOLS[@]}"; do
     cp "$extract_dir/bin/$tool" "$BIN_DIR/${tool}-x86_64-unknown-linux-gnu"
