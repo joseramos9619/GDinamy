@@ -1,6 +1,6 @@
 [package]
 name = "gdinamy"
-version = "0.3.0"
+version = "0.3.1"
 description = "Copias de seguridad completas y parciales de bases de datos MongoDB"
 authors = ["Jose Ramos"]
 edition = "2021"
