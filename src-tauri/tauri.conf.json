@@ -39,6 +39,10 @@
       "icons/icon.icns",
       "icons/icon.ico"
     ],
+    "resources": {
+      "../LICENSE": "licencias/GDinamy.txt",
+      "../licencias/": "licencias/"
+    },
     "externalBin": [
       "binaries/mongodump",
       "binaries/mongorestore",

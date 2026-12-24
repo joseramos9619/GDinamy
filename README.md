@@ -104,3 +104,14 @@ src-tauri/
     ├── mongo/            # Cliente cacheado del driver oficial de MongoDB
     └── sidecar/           # Ejecución de sidecars + archivos de config temporales
 ```
+
+## Licencia
+
+El código es visible, pero GDinamy **no es software libre**: se puede usar solo a título personal, no en empresas ni organizaciones. Las condiciones completas están en [LICENSE](LICENSE).
+
+La app incluye software de terceros con sus propias licencias, reunidas en [licencias/](licencias/) y copiadas también en los instaladores:
+
+- [MongoDB Database Tools](https://github.com/mongodb/mongo-tools), de MongoDB, Inc., sin modificar y con licencia Apache 2.0.
+- Los paquetes de Rust y npm que lista [licencias/dependencias.txt](licencias/dependencias.txt). Tras cambiar dependencias, se regenera con `node scripts/generar-licencias.js`.
+
+GDinamy es un proyecto independiente, sin relación con MongoDB, Inc. MongoDB es una marca registrada de MongoDB, Inc.
