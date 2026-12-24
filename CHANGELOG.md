@@ -4,6 +4,10 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y 
 
 ## [Sin publicar]
 
+### Agregado
+
+- Licencias de MongoDB Database Tools y del resto de software de terceros, también dentro de los instaladores (#41).
+
 ## [0.3.0] - 2026-12-24
 
 ### Agregado
