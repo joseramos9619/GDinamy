@@ -4,6 +4,8 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y 
 
 ## [Sin publicar]
 
+## [0.3.0] - 2026-12-24
+
 ### Agregado
 
 - Importación y exportación de datos con `mongoimport` y `mongoexport`.
@@ -49,6 +51,7 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y 
 - Restauración con `mongorestore`, completa o por colecciones.
 - Historial de operaciones, con borrado individual o completo.
 
-[Sin publicar]: https://github.com/joseramos9619/GDinamy/compare/v0.2.0...develop
+[Sin publicar]: https://github.com/joseramos9619/GDinamy/compare/v0.3.0...develop
+[0.3.0]: https://github.com/joseramos9619/GDinamy/releases/tag/v0.3.0
 [0.2.0]: https://github.com/joseramos9619/GDinamy/releases/tag/v0.2.0
 [0.1.0]: https://github.com/joseramos9619/GDinamy/releases/tag/v0.1.0
