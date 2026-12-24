@@ -79,6 +79,10 @@ Genera el instalador para la plataforma actual (`.deb`/`.AppImage` en Linux, `.m
 npx eslint .
 ```
 
+## Contribuir
+
+El flujo de ramas, commits, issues, Pull Requests y versiones está en [CONTRIBUTING.md](CONTRIBUTING.md). Los cambios de cada versión, en [CHANGELOG.md](CHANGELOG.md).
+
 ## Estructura del proyecto
 
 ```

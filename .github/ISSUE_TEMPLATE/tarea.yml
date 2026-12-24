@@ -1,0 +1,17 @@
+name: Tarea
+description: Configuración, documentación u otro trabajo técnico
+labels: ['tipo:tarea']
+body:
+  - type: textarea
+    id: descripcion
+    attributes:
+      label: Descripción
+    validations:
+      required: true
+  - type: textarea
+    id: pasos
+    attributes:
+      label: Pasos
+      value: |
+        - [ ]
+        - [ ]

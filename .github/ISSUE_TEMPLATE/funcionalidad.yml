@@ -1,0 +1,46 @@
+name: Funcionalidad
+description: Algo nuevo que la app debe hacer
+labels: ['tipo:funcionalidad']
+body:
+  - type: textarea
+    id: objetivo
+    attributes:
+      label: Objetivo
+      description: Qué necesita hacer el usuario y por qué.
+      placeholder: Como usuario, quiero filtrar el historial por conexión para encontrar rápido un respaldo.
+    validations:
+      required: true
+  - type: dropdown
+    id: modulo
+    attributes:
+      label: Módulo
+      options:
+        - general
+        - conexiones
+        - respaldos
+        - restauracion
+        - historial
+        - importacion
+        - exportacion
+        - explorador
+        - indices
+        - esquema
+        - agregacion
+        - comparacion
+    validations:
+      required: true
+  - type: textarea
+    id: criterios
+    attributes:
+      label: Criterios de aceptación
+      description: Cuándo se considera terminado.
+      value: |
+        - [ ]
+        - [ ]
+    validations:
+      required: true
+  - type: textarea
+    id: notas
+    attributes:
+      label: Notas
+      description: Diseño, referencias, dudas.
