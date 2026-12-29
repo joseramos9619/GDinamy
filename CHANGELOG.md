@@ -4,6 +4,10 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y 
 
 ## [Sin publicar]
 
+### Seguridad
+
+- Dependencias actualizadas para corregir vulnerabilidades conocidas, entre ellas las de TLS y DNS que se usan al conectar con MongoDB (#10).
+
 ## [0.3.1] - 2026-12-24
 
 ### Agregado
