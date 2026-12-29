@@ -10,6 +10,10 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y 
 - Respaldos, restauración, importación y exportación muestran el recorrido de los datos con una animación que refleja el estado de la operación (#14).
 - El explorador agrupa los campos de búsqueda en menos espacio y el historial reúne la operación y su tipo en una columna (#14).
 
+### Seguridad
+
+- La contraseña de la URI aparece oculta en la lista de conexiones y al editarlas, con un botón para mostrarla (#16).
+
 ## [0.3.2] - 2026-12-29
 
 ### Seguridad
