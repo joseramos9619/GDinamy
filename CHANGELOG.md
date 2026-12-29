@@ -4,6 +4,12 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y 
 
 ## [Sin publicar]
 
+### Cambiado
+
+- Interfaz rediseñada: nuevos colores y tipografía, menú agrupado por tareas y pantallas adaptadas a ventanas pequeñas (#14).
+- Respaldos, restauración, importación y exportación muestran el recorrido de los datos con una animación que refleja el estado de la operación (#14).
+- El explorador agrupa los campos de búsqueda en menos espacio y el historial reúne la operación y su tipo en una columna (#14).
+
 ## [0.3.2] - 2026-12-29
 
 ### Seguridad
