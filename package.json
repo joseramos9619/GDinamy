@@ -33,6 +33,6 @@
     "sass-embedded": "^1.100.0",
     "vite": "^6.0.3",
     "vite-plugin-vuetify": "^2.1.3",
-    "vitest": "^5.0.0"
+    "vitest": "^5.1.2"
   }
 }
