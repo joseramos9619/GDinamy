@@ -61,8 +61,8 @@ watch(
 <style scoped>
 .consola {
   overflow: hidden;
-  background: #12191c;
-  color: #d7dede;
+  background: rgba(6, 5, 32, 0.62);
+  color: #dce3ff;
 }
 
 .consola__cabecera {
@@ -70,9 +70,9 @@ watch(
   align-items: center;
   gap: 8px;
   padding: 10px 14px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid rgba(var(--v-border-color), 0.22);
   font-size: 0.75rem;
-  color: rgba(215, 222, 222, 0.65);
+  color: rgba(220, 227, 255, 0.74);
 }
 
 .consola__estado {
@@ -80,12 +80,12 @@ watch(
   height: 8px;
   flex-shrink: 0;
   border-radius: 50%;
-  background: rgba(215, 222, 222, 0.35);
+  background: rgba(220, 227, 255, 0.4);
 }
 
 .consola__estado--activo {
-  background: #c0862e;
-  box-shadow: 0 0 0 3px rgba(192, 134, 46, 0.2);
+  background: rgb(var(--v-theme-secondary));
+  box-shadow: 0 0 0 3px rgba(var(--v-theme-secondary), 0.25);
 }
 
 .consola__cuerpo {
@@ -103,12 +103,12 @@ watch(
 }
 
 .consola__linea--error {
-  color: #e08670;
+  color: rgb(var(--v-theme-error));
 }
 
 .consola__linea--activa {
   display: flex;
   align-items: center;
-  color: #8fb8d9;
+  color: rgb(var(--v-theme-secondary));
 }
 </style>

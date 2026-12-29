@@ -58,7 +58,7 @@ const jsonCompleto = computed(() => JSON.stringify(props.valor, null, 2));
   overflow-x: auto;
   white-space: pre-wrap;
   overflow-wrap: break-word;
-  background: rgba(0, 0, 0, 0.03);
+  background: rgb(var(--v-theme-background));
   border-radius: 4px;
 }
 </style>

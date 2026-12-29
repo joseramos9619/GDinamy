@@ -1,8 +1,24 @@
-/* Tipografía base de la app; el monoespaciado queda reservado a datos reales
+/* Inter para la interfaz. El monoespaciado queda reservado a datos reales
    (URIs, rutas, salida de consola) para que siempre señale "esto es un dato
-   del sistema", nunca como recurso decorativo. */
+   del sistema". */
+:root {
+  color-scheme: dark;
+  --vidrio-tinte: rgba(17, 16, 62, 0.5);
+  --vidrio-tinte-denso: rgba(24, 22, 78, 0.86);
+  --vidrio-filtro: blur(28px) saturate(170%);
+  /* Luz que entra por arriba y se refleja en el canto del vidrio. */
+  --vidrio-reflejo: linear-gradient(165deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0) 38%);
+  --vidrio-canto:
+    inset 0 1px 0 rgba(255, 255, 255, 0.42),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.14),
+    0 24px 48px -24px rgba(5, 4, 36, 0.7);
+}
+
+/* Los menús, diálogos y avisos se montan fuera de .v-application. */
+body,
+.v-overlay-container,
 .v-application {
-  font-family: "IBM Plex Sans", sans-serif;
+  font-family: "Inter Variable", system-ui, sans-serif;
 }
 
 .fuente-datos {
@@ -10,10 +26,132 @@
 }
 
 .pagina-titulo {
-  font-weight: 600;
-  font-size: 1.25rem;
-  letter-spacing: -0.01em;
   margin: 0;
+  font-weight: 700;
+  font-size: 2rem;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+}
+
+.v-container {
+  max-width: 1280px;
+  padding: 32px;
+}
+
+/* El fondo va detrás de todo, pero delante del color liso de la aplicación. */
+.v-application__wrap {
+  isolation: isolate;
+}
+
+.vidrio,
+.v-main .v-card,
+.v-dialog > .v-overlay__content > .v-card,
+.v-menu > .v-overlay__content > .v-card,
+.v-menu > .v-overlay__content > .v-sheet {
+  background-color: var(--vidrio-tinte);
+  background-image: var(--vidrio-reflejo);
+  -webkit-backdrop-filter: var(--vidrio-filtro);
+  backdrop-filter: var(--vidrio-filtro);
+  box-shadow: var(--vidrio-canto);
+}
+
+/* Flotan sobre otros textos: necesitan más tinte para poder leerse. */
+.v-dialog > .v-overlay__content > .v-card,
+.v-menu > .v-overlay__content > .v-card,
+.v-menu > .v-overlay__content > .v-sheet {
+  background-color: var(--vidrio-tinte-denso);
+}
+
+.v-menu > .v-overlay__content > .v-sheet {
+  margin-top: 6px;
+  border-radius: 16px;
+}
+
+.v-menu .v-sheet > .v-list {
+  background: transparent;
+}
+
+/* Dentro de un panel de vidrio, el resto deja pasar el fondo. */
+.v-card .v-list,
+.v-card .v-stepper,
+.v-card .v-table,
+.v-card .v-card {
+  background-color: transparent;
+}
+
+.v-card > .v-card-text {
+  padding: 24px;
+}
+
+.v-dialog .v-card > .v-card-title {
+  padding: 20px 24px 0;
+  font-weight: 650;
+}
+
+.v-dialog .v-card > .v-card-actions {
+  padding: 0 20px 18px;
+}
+
+.v-card-title,
+.v-card-text,
+.v-field,
+.v-list-item-title {
+  letter-spacing: 0;
+}
+
+.v-card .v-stepper-header {
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+.v-main .v-field {
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.v-btn {
+  letter-spacing: 0;
+  transition:
+    transform 180ms cubic-bezier(0.3, 1.6, 0.5, 1),
+    background-color 180ms ease;
+}
+
+.v-btn:active {
+  transform: scale(0.95);
+}
+
+.v-btn--variant-elevated:not(:disabled),
+.v-btn--variant-flat:not(:disabled) {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.6),
+    0 8px 20px -10px rgba(5, 4, 36, 0.8);
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  :root {
+    --vidrio-tinte: rgb(var(--v-theme-surface));
+    --vidrio-tinte-denso: rgb(var(--v-theme-surface));
+    --vidrio-filtro: none;
+  }
+}
+
+/* Deja sitio a la etiqueta flotante del primer campo, que si no se recorta. */
+.v-stepper-window-item {
+  padding-top: 8px;
+}
+
+.v-stepper-item--selected .v-stepper-item__avatar,
+.v-stepper-item--complete .v-stepper-item__avatar {
+  background: rgb(var(--v-theme-primary)) !important;
+  color: rgb(var(--v-theme-on-primary)) !important;
+}
+
+:where(a, button, [tabindex]:not([tabindex="-1"])):focus-visible {
+  outline: 2px solid rgb(var(--v-theme-secondary));
+  outline-offset: 2px;
+}
+
+::selection {
+  background: rgb(var(--v-theme-primary));
+  color: rgb(var(--v-theme-on-primary));
 }
 
 ::-webkit-scrollbar {
@@ -22,10 +160,42 @@
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #c7d0ce;
   border-radius: 8px;
+  background: rgba(255, 255, 255, 0.3);
 }
 
 ::-webkit-scrollbar-track {
   background: transparent;
+}
+
+.pagina-enter-active,
+.pagina-leave-active {
+  transition: opacity 110ms ease;
+}
+
+.pagina-enter-from,
+.pagina-leave-to {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+  }
+
+  /* Los indicadores de carga sí deben seguir girando: avisan de que hay trabajo. */
+  .v-progress-circular *,
+  .v-progress-linear * {
+    animation-duration: 2s !important;
+    animation-iteration-count: infinite !important;
+  }
+
+  .flujo--activo .flujo__documento {
+    animation: none !important;
+  }
 }

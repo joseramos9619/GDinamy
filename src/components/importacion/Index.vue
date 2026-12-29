@@ -1,8 +1,15 @@
 <template>
   <v-container>
-    <h1 class="pagina-titulo mb-4">
-      Importación
-    </h1>
+    <CabeceraPagina
+      titulo="Importación"
+      descripcion="Carga un archivo JSON, CSV o TSV en una colección."
+    />
+
+    <FlujoDatos
+      :origen="extremoArchivo"
+      :destino="extremoBase"
+      :estado="estado"
+    />
 
     <v-card>
       <v-card-text>
@@ -107,6 +114,9 @@
 import { computed, onMounted, reactive } from "vue";
 import { storeToRefs } from "pinia";
 
+import CabeceraPagina from "@/components/comunes/CabeceraPagina.vue";
+import FlujoDatos from "@/components/comunes/FlujoDatos.vue";
+import { estadoFlujo, nombreDeRuta } from "@/utils/flujo";
 import { useConexionesStore } from "@/stores/conexionesStore";
 import { useImportacionStore } from "@/stores/importacionStore";
 import { formatoBytes } from "@/utils/formatoBytes";
@@ -133,10 +143,33 @@ const {
   errorMensaje,
   ejecutando,
   lineasConsola,
+  ultimoResultado,
   puedeIniciar,
 } = storeToRefs(store);
 
 const snackbar = reactive({ abierto: false, texto: "", color: "success" });
+
+const extremoBase = computed(() => ({
+  icono: "mdi-database",
+  nombre: perfiles.value.find((perfil) => perfil.id === conexionId.value)?.nombre || "",
+  detalle: [baseDatos.value, coleccion.value].filter(Boolean).join("."),
+  vacio: "Elige una conexión",
+}));
+
+const extremoArchivo = computed(() => ({
+  icono: "mdi-file-outline",
+  nombre: nombreDeRuta(archivo.value),
+  detalle: archivo.value,
+  vacio: "Elige un archivo",
+}));
+
+const estado = computed(() =>
+  estadoFlujo({
+    ejecutando: ejecutando.value,
+    ultimoResultado: ultimoResultado.value,
+    completo: puedeIniciar.value,
+  }),
+);
 
 const itemsConexiones = computed(() =>
   perfiles.value.map((perfil) => ({ title: perfil.nombre, value: perfil.id })),

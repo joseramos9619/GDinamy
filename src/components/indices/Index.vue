@@ -1,8 +1,9 @@
 <template>
   <v-container>
-    <h1 class="pagina-titulo mb-4">
-      Gestión de índices
-    </h1>
+    <CabeceraPagina
+      titulo="Gestión de índices"
+      descripcion="Consulta, crea o elimina los índices de una colección."
+    />
 
     <v-card>
       <v-card-text>
@@ -113,7 +114,7 @@
       <v-card>
         <v-card-title>Eliminar índice</v-card-title>
         <v-card-text>
-          ¿Confirmás eliminar el índice <strong>{{ indiceAEliminar?.nombre }}</strong>? Esta
+          ¿Confirmas que quieres eliminar el índice <strong>{{ indiceAEliminar?.nombre }}</strong>? Esta
           acción no se puede deshacer.
         </v-card-text>
         <v-card-actions class="justify-end">
@@ -147,6 +148,7 @@
 import { computed, onMounted, reactive, ref, watch } from "vue";
 import { storeToRefs } from "pinia";
 
+import CabeceraPagina from "@/components/comunes/CabeceraPagina.vue";
 import SelectorContexto from "@/components/comunes/SelectorContexto.vue";
 import { useConexionesStore } from "@/stores/conexionesStore";
 import { useContextoConexionStore } from "@/stores/contextoConexionStore";

@@ -1,8 +1,9 @@
 <template>
   <v-container>
-    <h1 class="pagina-titulo mb-4">
-      Comparación y sincronización
-    </h1>
+    <CabeceraPagina
+      titulo="Comparación y sincronización"
+      descripcion="Compara dos colecciones y elige qué diferencias aplicar en el destino."
+    />
 
     <v-card>
       <v-card-text>
@@ -59,7 +60,7 @@
           type="number"
           min="1"
           label="Límite de documentos a comparar (opcional)"
-          hint="Dejalo vacío para comparar sin límite"
+          hint="Déjalo vacío para comparar sin límite"
           persistent-hint
           clearable
           class="mt-2"
@@ -73,7 +74,7 @@
           class="mt-4"
         >
           El origen y el destino apuntan exactamente a la misma colección (misma conexión, base de
-          datos y colección). Elegí un destino distinto para poder comparar.
+          datos y colección). Elige un destino distinto para poder comparar.
         </v-alert>
 
         <v-alert
@@ -272,7 +273,7 @@
           variant="tonal"
           class="mb-4"
         >
-          Algunas operaciones fallaron. Revisá el detalle por documento abajo.
+          Algunas operaciones fallaron. Revisa el detalle por documento abajo.
         </v-alert>
         <v-alert
           v-else
@@ -358,6 +359,7 @@
 import { computed, onMounted, reactive, ref, watch } from "vue";
 import { storeToRefs } from "pinia";
 
+import CabeceraPagina from "@/components/comunes/CabeceraPagina.vue";
 import SelectorContexto from "@/components/comunes/SelectorContexto.vue";
 import ValorJson from "@/components/comunes/ValorJson.vue";
 import { useComparacionStore } from "@/stores/comparacion";

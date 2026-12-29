@@ -1,8 +1,9 @@
 <template>
   <v-container>
-    <h1 class="pagina-titulo mb-4">
-      Agregación
-    </h1>
+    <CabeceraPagina
+      titulo="Agregación"
+      descripcion="Prueba un pipeline paso a paso sin modificar los datos."
+    />
 
     <v-card>
       <v-card-text>
@@ -150,6 +151,7 @@
 import { computed, nextTick, onMounted, reactive, ref, watch } from "vue";
 import { storeToRefs } from "pinia";
 
+import CabeceraPagina from "@/components/comunes/CabeceraPagina.vue";
 import AyudaOperadoresJson from "@/components/comunes/AyudaOperadoresJson.vue";
 import SelectorContexto from "@/components/comunes/SelectorContexto.vue";
 import ValorJson from "@/components/comunes/ValorJson.vue";

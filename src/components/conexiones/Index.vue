@@ -1,17 +1,19 @@
 <template>
   <v-container>
-    <div class="d-flex justify-space-between align-center mb-4">
-      <h1 class="pagina-titulo">
-        Conexiones
-      </h1>
-      <v-btn
-        color="primary"
-        prepend-icon="mdi-plus"
-        @click="handleAbrirCrear"
-      >
-        Nueva conexión
-      </v-btn>
-    </div>
+    <CabeceraPagina
+      titulo="Conexiones"
+      descripcion="Los servidores de MongoDB con los que trabajas. Se guardan solo en este equipo."
+    >
+      <template #acciones>
+        <v-btn
+          color="primary"
+          prepend-icon="mdi-plus"
+          @click="handleAbrirCrear"
+        >
+          Nueva conexión
+        </v-btn>
+      </template>
+    </CabeceraPagina>
 
     <v-card>
       <ListaConexiones
@@ -47,7 +49,7 @@
       <v-card>
         <v-card-title>Eliminar conexión</v-card-title>
         <v-card-text>
-          ¿Confirmás eliminar la conexión <strong>{{ perfilAEliminar?.nombre }}</strong>? Esta
+          ¿Confirmas que quieres eliminar la conexión <strong>{{ perfilAEliminar?.nombre }}</strong>? Esta
           acción no se puede deshacer.
         </v-card-text>
         <v-card-actions class="justify-end">
@@ -80,6 +82,7 @@
 import { computed, onMounted, reactive, ref } from "vue";
 import { storeToRefs } from "pinia";
 
+import CabeceraPagina from "@/components/comunes/CabeceraPagina.vue";
 import { useConexionesStore } from "@/stores/conexionesStore";
 import FormConexion from "./FormConexion.vue";
 import ListaConexiones from "./ListaConexiones.vue";

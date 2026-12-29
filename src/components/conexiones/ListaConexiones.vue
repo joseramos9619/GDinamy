@@ -12,17 +12,23 @@
       <template #append>
         <v-btn
           icon="mdi-connection"
+          title="Probar conexión"
+          :aria-label="`Probar conexión: ${perfil.nombre}`"
           variant="text"
           :loading="probando[perfil.id]"
           @click="emit('probar', perfil)"
         />
         <v-btn
           icon="mdi-pencil"
+          title="Editar conexión"
+          :aria-label="`Editar conexión: ${perfil.nombre}`"
           variant="text"
           @click="emit('editar', perfil)"
         />
         <v-btn
           icon="mdi-delete"
+          title="Eliminar conexión"
+          :aria-label="`Eliminar conexión: ${perfil.nombre}`"
           variant="text"
           @click="emit('eliminar', perfil.id)"
         />

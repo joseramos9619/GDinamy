@@ -10,7 +10,7 @@ PAQUETES
 @babel/helper-validator-identifier 7.29.20 | MIT | https://www.npmjs.com/package/@babel/helper-validator-identifier
 @babel/parser 7.29.21 | MIT | https://www.npmjs.com/package/@babel/parser
 @babel/types 7.29.20 | MIT | https://www.npmjs.com/package/@babel/types
-@fontsource/ibm-plex-sans 5.3.0 | OFL-1.1 | https://www.npmjs.com/package/@fontsource/ibm-plex-sans
+@fontsource-variable/inter 6.0.1 | OFL-1.1 | https://www.npmjs.com/package/@fontsource-variable/inter
 @fontsource/jetbrains-mono 5.3.0 | OFL-1.1 | https://www.npmjs.com/package/@fontsource/jetbrains-mono
 @jridgewell/sourcemap-codec 1.6.0 | MIT | https://www.npmjs.com/package/@jridgewell/sourcemap-codec
 @mdi/font 7.4.47 | Apache-2.0 | https://www.npmjs.com/package/@mdi/font
@@ -485,13 +485,13 @@ THE SOFTWARE.
 
 ------------------------------------------------------------------------------
 
-Se aplica a: @fontsource/ibm-plex-sans 5.3.0
+Se aplica a: @fontsource-variable/inter 6.0.1
 
-Copyright 2019 IBM Corp. All rights reserved. IBMPlexSans-Italic[wdth,wght].ttf: Copyright 2019 IBM Corp. All rights reserved.
+Copyright 2020 The Inter Project Authors (https://github.com/rsms/inter)
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
 This license is copied below, and is also available with a FAQ at:
-http://scripts.sil.org/OFL
+https://scripts.sil.org/OFL
 
 
 -----------------------------------------------------------
@@ -507,7 +507,7 @@ with others.
 
 The OFL allows the licensed fonts to be used, studied, modified and
 redistributed freely as long as they are not sold by themselves. The
-fonts, including any derivative works, can be bundled, embedded,
+fonts, including any derivative works, can be bundled, embedded, 
 redistributed and/or sold with any software provided that any reserved
 names are not used by derivative works. The fonts and derivatives,
 however, cannot be released under any other type of license. The

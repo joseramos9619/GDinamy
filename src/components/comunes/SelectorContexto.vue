@@ -1,7 +1,7 @@
 <template>
   <div
     v-if="!mostrarSelects"
-    class="d-flex align-center ga-1"
+    class="d-flex align-center ga-1 mb-3"
   >
     <span class="d-flex align-center ga-1 text-body-2">
       <strong>{{ nombreConexion }}</strong>
@@ -24,6 +24,8 @@
       variant="text"
       density="comfortable"
       size="small"
+      title="Cambiar colección"
+      aria-label="Cambiar colección"
       @click="editando = true"
     />
   </div>

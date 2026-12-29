@@ -1,8 +1,9 @@
 <template>
   <v-container>
-    <h1 class="pagina-titulo mb-4">
-      Acerca de
-    </h1>
+    <CabeceraPagina
+      titulo="Acerca de"
+      descripcion="Versión, autoría y software incluido en GDinamy."
+    />
 
     <v-card>
       <v-card-text>
@@ -78,6 +79,7 @@ import { onMounted, ref } from "vue";
 import { getVersion } from "@tauri-apps/api/app";
 import { open } from "@tauri-apps/plugin-shell";
 
+import CabeceraPagina from "@/components/comunes/CabeceraPagina.vue";
 import { anioCreacion, autor, urlPerfilAutor } from "@/utils/infoApp";
 
 const version = ref("");
@@ -95,8 +97,8 @@ onMounted(async () => {
   width: 12px;
   height: 12px;
   flex-shrink: 0;
-  border-radius: 50%;
-  background: #c0862e;
+  border-radius: 4px;
+  background: rgb(var(--v-theme-primary));
 }
 
 .acerca-de__link {
