@@ -143,6 +143,7 @@ Regla: no tener más de 2 issues en **En progreso** al mismo tiempo.
   (cd src-tauri && cargo test)
   ```
 
+- Dependabot agrupa las actualizaciones de seguridad en un PR para npm y otro para Rust. Antes de mergearlos hay que pasar las mismas comprobaciones y regenerar las licencias con `node scripts/generar-licencias.js`.
 - Se usa **Create a merge commit** (no squash), para conservar los commits pequeños de cada paso.
 - Después del merge se borra la rama, en GitHub y en la copia local. El merge se hace en GitHub, no con `git flow feature finish`, así que la rama local queda; para borrarla:
 

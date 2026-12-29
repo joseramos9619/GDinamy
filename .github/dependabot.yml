@@ -1,0 +1,33 @@
+# Agrupa las actualizaciones de seguridad: un PR para npm y otro para Rust.
+#
+# - `open-pull-requests-limit: 0` desactiva las actualizaciones de versión
+#   normales; las de seguridad no cuentan para ese límite y siguen activas.
+# - No se define `target-branch`: con él, GitHub ignoraría esta configuración en
+#   las actualizaciones de seguridad. Van a la rama por defecto, `develop`.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 0
+    groups:
+      seguridad-npm:
+        applies-to: security-updates
+        patterns: ['*']
+    labels: ['tipo:tarea', 'modulo:general', 'prioridad:alta']
+    commit-message:
+      prefix: 'chore(deps): 🔧 '
+
+  - package-ecosystem: cargo
+    directory: /src-tauri
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 0
+    groups:
+      seguridad-rust:
+        applies-to: security-updates
+        patterns: ['*']
+    labels: ['tipo:tarea', 'modulo:general', 'prioridad:alta']
+    commit-message:
+      prefix: 'chore(deps): 🔧 '
