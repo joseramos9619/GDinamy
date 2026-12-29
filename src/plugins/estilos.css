@@ -1,6 +1,13 @@
-/* Tipografía base de la app; el monoespaciado queda reservado a datos reales
-   (URIs, rutas, salida de consola) para que siempre señale "esto es un dato
-   del sistema", nunca como recurso decorativo. */
+/* IBM Plex Sans para leer y Chakra Petch para títulos y navegación. El
+   monoespaciado queda reservado a datos reales (URIs, rutas, salida de
+   consola) para que siempre señale "esto es un dato del sistema". */
+:root {
+  color-scheme: dark;
+}
+
+/* Los menús, diálogos y avisos se montan fuera de .v-application. */
+body,
+.v-overlay-container,
 .v-application {
   font-family: "IBM Plex Sans", sans-serif;
 }
@@ -9,11 +16,44 @@
   font-family: "JetBrains Mono", "Consolas", monospace;
 }
 
+.fuente-titulo,
+.pagina-titulo,
+.v-card-title,
+.v-stepper-item__title {
+  font-family: "Chakra Petch", "IBM Plex Sans", sans-serif;
+}
+
 .pagina-titulo {
-  font-weight: 600;
-  font-size: 1.25rem;
-  letter-spacing: -0.01em;
   margin: 0;
+  font-weight: 600;
+  font-size: 1.9rem;
+  line-height: 1.15;
+}
+
+.v-container {
+  max-width: 1280px;
+  padding: 32px;
+}
+
+/* Deja sitio a la etiqueta flotante del primer campo, que si no se recorta. */
+.v-stepper-window-item {
+  padding-top: 8px;
+}
+
+.v-stepper-item--selected .v-stepper-item__avatar,
+.v-stepper-item--complete .v-stepper-item__avatar {
+  background: rgb(var(--v-theme-primary)) !important;
+  color: rgb(var(--v-theme-on-primary)) !important;
+}
+
+:where(a, button, [tabindex]:not([tabindex="-1"])):focus-visible {
+  outline: 2px solid rgb(var(--v-theme-secondary));
+  outline-offset: 2px;
+}
+
+::selection {
+  background: rgb(var(--v-theme-primary));
+  color: rgb(var(--v-theme-on-primary));
 }
 
 ::-webkit-scrollbar {
@@ -22,10 +62,42 @@
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #c7d0ce;
   border-radius: 8px;
+  background: rgb(var(--v-theme-superficie-alta));
 }
 
 ::-webkit-scrollbar-track {
   background: transparent;
+}
+
+.pagina-enter-active,
+.pagina-leave-active {
+  transition: opacity 110ms ease;
+}
+
+.pagina-enter-from,
+.pagina-leave-to {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+  }
+
+  /* Los indicadores de carga sí deben seguir girando: avisan de que hay trabajo. */
+  .v-progress-circular *,
+  .v-progress-linear * {
+    animation-duration: 2s !important;
+    animation-iteration-count: infinite !important;
+  }
+
+  .flujo--activo .flujo__documento {
+    animation: none !important;
+  }
 }

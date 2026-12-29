@@ -1,6 +1,8 @@
 import "@fontsource/ibm-plex-sans/400.css";
 import "@fontsource/ibm-plex-sans/500.css";
 import "@fontsource/ibm-plex-sans/600.css";
+import "@fontsource/chakra-petch/500.css";
+import "@fontsource/chakra-petch/600.css";
 import "@fontsource/jetbrains-mono/400.css";
 import "@fontsource/jetbrains-mono/500.css";
 import "@mdi/font/css/materialdesignicons.css";
@@ -23,30 +25,30 @@ export default createVuetify({
     defaultTheme: "gdinamy",
     themes: {
       gdinamy: {
-        dark: false,
-        colors: {
-          background: "#F2F5F4",
-          surface: "#FFFFFF",
-          primary: "#C0862E",
-          "on-primary": "#12191C",
-          secondary: "#3E7EA6",
-          error: "#C24B3D",
-          info: "#3E7EA6",
-          success: "#2E8B67",
-          warning: "#D0993A",
-          "on-background": "#17211F",
-          "on-surface": "#17211F",
-        },
-      },
-      "gdinamy-lateral": {
         dark: true,
         colors: {
-          background: "#12191C",
-          surface: "#12191C",
-          primary: "#C0862E",
-          "on-primary": "#12191C",
-          "on-surface": "#E7ECEA",
-          "on-background": "#E7ECEA",
+          background: "#101A3F",
+          surface: "#17234F",
+          "superficie-alta": "#2A3A75",
+          primary: "#FFB547",
+          "on-primary": "#231600",
+          secondary: "#7CD4FF",
+          "on-secondary": "#06213A",
+          error: "#FF8A80",
+          "on-error": "#3A0705",
+          info: "#7CD4FF",
+          "on-info": "#06213A",
+          success: "#63E2AC",
+          "on-success": "#04291A",
+          warning: "#FFD27A",
+          "on-warning": "#2B1D00",
+          "on-background": "#EAEEFF",
+          "on-surface": "#EAEEFF",
+        },
+        variables: {
+          "border-color": "#8FA3E8",
+          "border-opacity": 0.22,
+          "medium-emphasis-opacity": 0.74,
         },
       },
     },
@@ -54,17 +56,13 @@ export default createVuetify({
   defaults: {
     VContainer: { fluid: true },
     VBtn: { rounded: "lg", elevation: 0 },
-    VCard: { rounded: "lg", elevation: 0, variant: "outlined" },
+    VBtnToggle: { color: "primary", variant: "outlined", divided: true },
+    VCard: { rounded: "lg", elevation: 0, variant: "flat" },
     VTextField: { variant: "outlined", density: "comfortable" },
     VSelect: { variant: "outlined", density: "comfortable" },
     VTextarea: { variant: "outlined", density: "comfortable" },
     VChip: { rounded: "pill" },
     VDataTable: { density: "comfortable" },
-    // El VCard dentro de un VDialog necesita fondo opaco para destacar sobre
-    // el scrim gris del diálogo; "outlined" (el default global) lo deja
-    // transparente y se ve el scrim a través. Los defaults anidados se
-    // mezclan con los globales en vez de reemplazarlos, por eso hay que
-    // pisar "variant" acá explícitamente, no alcanza con omitirlo.
-    VDialog: { VCard: { rounded: "lg", elevation: 0, variant: "flat" } },
+    VSnackbar: { location: "bottom right" },
   },
 });
