@@ -1,8 +1,15 @@
 <template>
   <v-container>
-    <h1 class="pagina-titulo mb-4">
-      Restauración
-    </h1>
+    <CabeceraPagina
+      titulo="Restauración"
+      descripcion="Devuelve a MongoDB los datos de una carpeta de respaldo."
+    />
+
+    <FlujoDatos
+      :origen="extremoArchivo"
+      :destino="extremoBase"
+      :estado="estado"
+    />
 
     <v-card>
       <v-stepper
@@ -82,7 +89,7 @@
         </template>
 
         <template #actions>
-          <div class="d-flex justify-space-between w-100">
+          <div class="d-flex justify-space-between px-6 pb-6">
             <v-btn
               variant="text"
               :disabled="ejecutando || esPrimerPaso"
@@ -126,6 +133,9 @@
 import { computed, onMounted, reactive, ref } from "vue";
 import { storeToRefs } from "pinia";
 
+import CabeceraPagina from "@/components/comunes/CabeceraPagina.vue";
+import FlujoDatos from "@/components/comunes/FlujoDatos.vue";
+import { estadoFlujo, nombreDeRuta } from "@/utils/flujo";
 import { useConexionesStore } from "@/stores/conexionesStore";
 import { useRestauracionStore } from "@/stores/restauracion";
 import ConsolaProgreso from "@/components/comunes/ConsolaProgreso.vue";
@@ -156,11 +166,34 @@ const {
   errorMensaje,
   ejecutando,
   lineasConsola,
+  ultimoResultado,
 } = storeToRefs(store);
 
 const snackbar = reactive({ abierto: false, texto: "", color: "success" });
 
 const paso = ref(1);
+
+const extremoBase = computed(() => ({
+  icono: "mdi-database",
+  nombre: perfiles.value.find((perfil) => perfil.id === conexionId.value)?.nombre || "",
+  detalle: restaurarComo.value?.trim() || "",
+  vacio: "Elige una conexión",
+}));
+
+const extremoArchivo = computed(() => ({
+  icono: "mdi-folder-outline",
+  nombre: nombreDeRuta(origen.value),
+  detalle: origen.value,
+  vacio: "Elige un respaldo",
+}));
+
+const estado = computed(() =>
+  estadoFlujo({
+    ejecutando: ejecutando.value,
+    ultimoResultado: ultimoResultado.value,
+    completo: puedeIniciar.value,
+  }),
+);
 
 const itemsConexiones = computed(() =>
   perfiles.value.map((perfil) => ({ title: perfil.nombre, value: perfil.id })),

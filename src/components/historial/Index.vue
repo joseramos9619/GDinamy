@@ -1,19 +1,21 @@
 <template>
   <v-container>
-    <div class="d-flex justify-space-between align-center mb-4">
-      <h1 class="pagina-titulo">
-        Historial
-      </h1>
-      <v-btn
-        color="error"
-        variant="text"
-        prepend-icon="mdi-delete-sweep"
-        :disabled="!entradas.length"
-        @click="mostrarConfirmacion = true"
-      >
-        Vaciar historial
-      </v-btn>
-    </div>
+    <CabeceraPagina
+      titulo="Historial"
+      descripcion="Las operaciones que has ejecutado desde este equipo."
+    >
+      <template #acciones>
+        <v-btn
+          color="error"
+          variant="text"
+          prepend-icon="mdi-delete-sweep"
+          :disabled="!entradas.length"
+          @click="mostrarConfirmacion = true"
+        >
+          Vaciar historial
+        </v-btn>
+      </template>
+    </CabeceraPagina>
 
     <v-card>
       <TablaHistorial
@@ -55,7 +57,7 @@
       <v-card>
         <v-card-title>Eliminar entrada</v-card-title>
         <v-card-text>
-          ¿Confirmás eliminar esta entrada del historial? Esta acción no se puede deshacer.
+          ¿Confirmas que quieres eliminar esta entrada del historial? Esta acción no se puede deshacer.
         </v-card-text>
         <v-card-actions class="justify-end">
           <v-btn
@@ -80,6 +82,7 @@
 import { onMounted, ref } from "vue";
 import { storeToRefs } from "pinia";
 
+import CabeceraPagina from "@/components/comunes/CabeceraPagina.vue";
 import { useHistorialStore } from "@/stores/historialStore";
 import TablaHistorial from "./TablaHistorial.vue";
 

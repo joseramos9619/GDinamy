@@ -1,8 +1,9 @@
 <template>
   <v-container>
-    <h1 class="pagina-titulo mb-4">
-      Explorador de datos
-    </h1>
+    <CabeceraPagina
+      titulo="Explorador de datos"
+      descripcion="Busca documentos de una colección, edítalos, créalos o elimínalos."
+    />
 
     <v-card>
       <v-card-text>
@@ -39,22 +40,23 @@
             />
           </div>
 
-          <v-text-field
-            v-model="proyeccionLocal"
-            label="Campos a mostrar (separados por coma, opcional)"
-            placeholder="nombre, email, estado"
-            append-inner-icon="mdi-magnify"
-            class="mt-2 fuente-datos"
-            @click:append-inner="handleCambiarProyeccion"
-            @keyup.enter="handleCambiarProyeccion"
-          />
+          <div class="d-flex flex-wrap ga-2 align-center mt-2">
+            <v-text-field
+              v-model="proyeccionLocal"
+              label="Campos a mostrar (opcional)"
+              placeholder="nombre, email, estado"
+              append-inner-icon="mdi-magnify"
+              class="fuente-datos explorador__campos"
+              hide-details
+              @click:append-inner="handleCambiarProyeccion"
+              @keyup.enter="handleCambiarProyeccion"
+            />
 
-          <div class="d-flex ga-2 align-center mt-2">
             <v-text-field
               v-model="ordenCampoLocal"
-              label="Ordenar por campo (opcional)"
+              label="Ordenar por (opcional)"
               placeholder="_id"
-              class="fuente-datos"
+              class="fuente-datos explorador__orden"
               hide-details
               @keyup.enter="handleCambiarOrden"
               @blur="handleCambiarOrden"
@@ -219,7 +221,7 @@
       <v-card>
         <v-card-title>Eliminar documento</v-card-title>
         <v-card-text>
-          ¿Confirmás eliminar este documento? Esta acción no se puede deshacer.
+          ¿Confirmas que quieres eliminar este documento? Esta acción no se puede deshacer.
         </v-card-text>
         <v-card-actions class="justify-end">
           <v-btn
@@ -252,6 +254,7 @@
 import { computed, nextTick, onMounted, reactive, ref, watch } from "vue";
 import { storeToRefs } from "pinia";
 
+import CabeceraPagina from "@/components/comunes/CabeceraPagina.vue";
 import AyudaOperadoresJson from "@/components/comunes/AyudaOperadoresJson.vue";
 import SelectorContexto from "@/components/comunes/SelectorContexto.vue";
 import ValorJson from "@/components/comunes/ValorJson.vue";
@@ -456,8 +459,16 @@ onMounted(() => {
 </script>
 
 <style scoped>
+.explorador__campos {
+  flex: 2 1 280px;
+}
+
+.explorador__orden {
+  flex: 1 1 190px;
+}
+
 .texto-paginacion {
   font-size: 0.85rem;
-  color: rgba(0, 0, 0, 0.6);
+  color: rgba(var(--v-theme-on-surface), 0.74);
 }
 </style>

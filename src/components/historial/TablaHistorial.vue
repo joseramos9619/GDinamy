@@ -4,11 +4,20 @@
     :headers="headers"
     item-value="id"
   >
-    <template #item.tipo="{ item }">
-      {{ textoTipo(item) }}
+    <template #item.operacion="{ item }">
+      <div>{{ OPERACIONES[item.operacion] ?? item.operacion }}</div>
+      <div class="text-caption text-medium-emphasis">
+        {{ textoTipo(item) }}
+      </div>
+    </template>
+    <template #item.ruta="{ item }">
+      <span
+        class="historial__ruta fuente-datos text-caption"
+        :title="item.ruta"
+      >{{ item.ruta }}</span>
     </template>
     <template #item.fecha="{ item }">
-      {{ formatoFecha(item.fecha) }}
+      <span class="text-no-wrap">{{ formatoFecha(item.fecha) }}</span>
     </template>
     <template #item.duracionMs="{ item }">
       {{ formatoDuracion(item.duracionMs) }}
@@ -24,6 +33,8 @@
         icon="mdi-delete"
         variant="text"
         size="small"
+        title="Eliminar entrada"
+        aria-label="Eliminar entrada"
         @click="emit('eliminar', item.id)"
       />
     </template>
@@ -40,15 +51,21 @@ defineProps({
 
 const emit = defineEmits(["eliminar"]);
 
+const OPERACIONES = {
+  respaldo: "Respaldo",
+  restauracion: "Restauración",
+  importacion: "Importación",
+  exportacion: "Exportación",
+};
+
 const headers = [
   { title: "Fecha", key: "fecha" },
   { title: "Operación", key: "operacion" },
-  { title: "Tipo", key: "tipo" },
-  { title: "Base de datos", key: "baseDatos" },
+  { title: "Base de datos", key: "baseDatos", nowrap: true },
   { title: "Ruta", key: "ruta" },
   { title: "Duración", key: "duracionMs" },
   { title: "Estado", key: "estado" },
-  { title: "", key: "acciones", sortable: false },
+  { title: "", key: "acciones", sortable: false, align: "end" },
 ];
 
 function textoTipo(item) {
@@ -58,3 +75,18 @@ function textoTipo(item) {
   return item.tipo === "completo" ? "Completo" : "Parcial";
 }
 </script>
+
+<style scoped>
+.historial__ruta {
+  display: block;
+  max-width: 170px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+:deep(.v-data-table__td),
+:deep(.v-data-table__th) {
+  padding-inline: 12px !important;
+}
+</style>

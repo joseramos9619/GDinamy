@@ -68,7 +68,7 @@
             <strong>Tipo:</strong> {{ tipo === "parcial" ? "Parcial" : "Completo" }}
           </p>
           <p>
-            <strong>Base de datos:</strong> {{ baseDatos }}
+            <strong>Base de datos:</strong> {{ baseDatos || "Todas" }}
           </p>
           <p v-if="tipo === 'parcial'">
             <strong>Colecciones:</strong> {{ resumenColecciones.join(", ") || "Ninguna" }}
@@ -93,7 +93,7 @@
       </template>
 
       <template #actions>
-        <div class="d-flex justify-space-between w-100">
+        <div class="d-flex justify-space-between px-6 pb-6">
           <v-btn
             variant="text"
             :disabled="ejecutando || esPrimerPaso"

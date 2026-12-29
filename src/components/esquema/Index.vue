@@ -1,8 +1,9 @@
 <template>
   <v-container>
-    <h1 class="pagina-titulo mb-4">
-      Explorador de esquema
-    </h1>
+    <CabeceraPagina
+      titulo="Explorador de esquema"
+      descripcion="Descubre los campos y tipos de una colección a partir de una muestra."
+    />
 
     <v-card>
       <v-card-text>
@@ -86,6 +87,7 @@
 import { computed, onMounted, reactive, watch } from "vue";
 import { storeToRefs } from "pinia";
 
+import CabeceraPagina from "@/components/comunes/CabeceraPagina.vue";
 import SelectorContexto from "@/components/comunes/SelectorContexto.vue";
 import { useConexionesStore } from "@/stores/conexionesStore";
 import { useContextoConexionStore } from "@/stores/contextoConexionStore";

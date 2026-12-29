@@ -44,7 +44,7 @@ const soloUnoCompleto = computed(
 const textoAyuda = computed(() =>
   ambosCompletos.value
     ? `Se restaurará la base '${props.baseDatosOrigen.trim()}' del backup como '${props.restaurarComo.trim()}' — funciona incluso si esa base no existe todavía en el servidor destino.`
-    : "Dejá ambos campos vacíos para restaurar con el nombre original. Completá los dos para restaurar la base del backup con otro nombre — funciona incluso si esa base no existe todavía en el servidor destino.",
+    : "Deja ambos campos vacíos para restaurar con el nombre original. Completa los dos para restaurar la base del backup con otro nombre — funciona incluso si esa base no existe todavía en el servidor destino.",
 );
 
 const errorBaseDatosOrigen = computed(() =>
