@@ -97,7 +97,7 @@ onMounted(async () => {
   width: 12px;
   height: 12px;
   flex-shrink: 0;
-  border-radius: 50%;
+  border-radius: 4px;
   background: rgb(var(--v-theme-primary));
 }
 

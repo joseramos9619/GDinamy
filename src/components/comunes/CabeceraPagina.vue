@@ -32,6 +32,6 @@ defineProps({
 .cabecera__descripcion {
   max-width: 62ch;
   margin: 4px 0 0;
-  color: rgba(var(--v-theme-on-background), 0.72);
+  color: rgba(var(--v-theme-on-background), 0.88);
 }
 </style>

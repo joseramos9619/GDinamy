@@ -1,8 +1,4 @@
-import "@fontsource/ibm-plex-sans/400.css";
-import "@fontsource/ibm-plex-sans/500.css";
-import "@fontsource/ibm-plex-sans/600.css";
-import "@fontsource/chakra-petch/500.css";
-import "@fontsource/chakra-petch/600.css";
+import "@fontsource-variable/inter";
 import "@fontsource/jetbrains-mono/400.css";
 import "@fontsource/jetbrains-mono/500.css";
 import "@mdi/font/css/materialdesignicons.css";
@@ -27,14 +23,13 @@ export default createVuetify({
       gdinamy: {
         dark: true,
         colors: {
-          background: "#101A3F",
-          surface: "#17234F",
-          "superficie-alta": "#2A3A75",
+          background: "#1B2470",
+          surface: "#1C1F5C",
           primary: "#FFB547",
           "on-primary": "#231600",
           secondary: "#7CD4FF",
           "on-secondary": "#06213A",
-          error: "#FF8A80",
+          error: "#FFBDB6",
           "on-error": "#3A0705",
           info: "#7CD4FF",
           "on-info": "#06213A",
@@ -42,27 +37,28 @@ export default createVuetify({
           "on-success": "#04291A",
           warning: "#FFD27A",
           "on-warning": "#2B1D00",
-          "on-background": "#EAEEFF",
-          "on-surface": "#EAEEFF",
+          "on-background": "#FFFFFF",
+          "on-surface": "#FFFFFF",
         },
         variables: {
-          "border-color": "#8FA3E8",
-          "border-opacity": 0.22,
-          "medium-emphasis-opacity": 0.74,
+          "border-color": "#FFFFFF",
+          "border-opacity": 0.18,
+          "medium-emphasis-opacity": 0.82,
         },
       },
     },
   },
   defaults: {
     VContainer: { fluid: true },
-    VBtn: { rounded: "lg", elevation: 0 },
-    VBtnToggle: { color: "primary", variant: "outlined", divided: true },
-    VCard: { rounded: "lg", elevation: 0, variant: "flat" },
-    VTextField: { variant: "outlined", density: "comfortable" },
-    VSelect: { variant: "outlined", density: "comfortable" },
-    VTextarea: { variant: "outlined", density: "comfortable" },
+    VBtn: { rounded: "pill", elevation: 0 },
+    VBtnToggle: { rounded: "pill", color: "primary", variant: "outlined", divided: true },
+    VCard: { rounded: "xl", elevation: 0, variant: "flat" },
+    VTextField: { rounded: "lg", variant: "outlined", density: "comfortable" },
+    VSelect: { rounded: "lg", variant: "outlined", density: "comfortable" },
+    VTextarea: { rounded: "lg", variant: "outlined", density: "comfortable" },
+    VAlert: { rounded: "lg" },
     VChip: { rounded: "pill" },
     VDataTable: { density: "comfortable" },
-    VSnackbar: { location: "bottom right" },
+    VSnackbar: { rounded: "lg", location: "bottom right" },
   },
 });

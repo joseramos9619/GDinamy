@@ -1,6 +1,6 @@
 <template>
   <section
-    class="flujo"
+    class="flujo vidrio"
     :class="`flujo--${estado}`"
     aria-label="Recorrido de los datos"
   >
@@ -82,14 +82,14 @@ const TEXTOS = {
 
 <style scoped>
 .flujo {
-  --flujo-color: #5a6796;
-  --flujo-corte: 14px;
+  --flujo-color: #8f93c9;
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(140px, 0.8fr) minmax(0, 1fr);
   align-items: center;
   gap: 28px;
   margin-bottom: 32px;
-  padding: 12px 0;
+  padding: 20px 24px;
+  border-radius: 24px;
 }
 
 .flujo--listo,
@@ -121,18 +121,14 @@ const TEXTOS = {
   display: grid;
   flex-shrink: 0;
   place-items: center;
-  width: 80px;
-  height: 80px;
+  width: 72px;
+  height: 72px;
   font-size: 1.5rem;
-  clip-path: polygon(
-    var(--flujo-corte) 0,
-    100% 0,
-    100% calc(100% - var(--flujo-corte)),
-    calc(100% - var(--flujo-corte)) 100%,
-    0 100%,
-    0 var(--flujo-corte)
-  );
-  background: rgb(var(--v-theme-superficie-alta));
+  border-radius: 22px;
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.34), rgba(255, 255, 255, 0.1));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.6),
+    0 10px 20px -12px rgba(5, 4, 36, 0.8);
   color: rgb(var(--v-theme-secondary));
   transition:
     background-color 300ms ease,
@@ -156,15 +152,15 @@ const TEXTOS = {
 }
 
 .flujo__nombre {
-  font-family: "Chakra Petch", "IBM Plex Sans", sans-serif;
-  font-size: 1.15rem;
+  font-size: 1.1rem;
+  letter-spacing: -0.015em;
   font-weight: 600;
 }
 
 .flujo__detalle {
   font-size: 0.85rem;
   line-height: 1.4;
-  color: rgba(var(--v-theme-on-background), 0.72);
+  color: rgba(var(--v-theme-on-background), 0.85);
 }
 
 /* Compensa el texto de estado para que la vía quede a la altura de los iconos. */
@@ -182,7 +178,8 @@ const TEXTOS = {
   position: absolute;
   inset: 15px 0 auto;
   height: 2px;
-  background: rgb(var(--v-theme-superficie-alta));
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.28);
   content: "";
 }
 
@@ -206,7 +203,7 @@ const TEXTOS = {
   height: 22px;
   clip-path: polygon(0 0, 65% 0, 100% 28%, 100% 100%, 0 100%);
   background: var(--flujo-color);
-  box-shadow: inset 1px 0 0 rgb(var(--v-theme-background));
+  box-shadow: inset 1px 0 0 rgb(var(--v-theme-surface));
   content: "";
   transition: background-color 300ms ease;
 }
@@ -228,7 +225,7 @@ const TEXTOS = {
   margin-top: 8px;
   font-size: 0.85rem;
   text-align: center;
-  color: rgba(var(--v-theme-on-background), 0.72);
+  color: rgba(var(--v-theme-on-background), 0.85);
 }
 
 /* En ventanas estrechas el texto baja debajo de cada icono para no cortarse. */

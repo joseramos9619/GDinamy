@@ -61,7 +61,7 @@ watch(
 <style scoped>
 .consola {
   overflow: hidden;
-  background: #0a1130;
+  background: rgba(6, 5, 32, 0.62);
   color: #dce3ff;
 }
 

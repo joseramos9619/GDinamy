@@ -1,9 +1,10 @@
 <template>
   <v-app>
+    <FondoApp />
     <v-navigation-drawer
       permanent
-      width="248"
-      class="barra-lateral"
+      width="260"
+      class="barra-lateral vidrio"
     >
       <div class="barra-lateral__marca">
         <span
@@ -47,7 +48,7 @@
             :to="item.to"
             :prepend-icon="item.icono"
             :title="item.titulo"
-            rounded="lg"
+            rounded="xl"
           />
         </v-list>
       </nav>
@@ -62,7 +63,7 @@
             to="/acerca-de"
             prepend-icon="mdi-information-outline"
             title="Acerca de"
-            rounded="lg"
+            rounded="xl"
           />
         </v-list>
 
@@ -96,6 +97,7 @@ import { useRoute } from "vue-router";
 import { getVersion } from "@tauri-apps/api/app";
 import { open } from "@tauri-apps/plugin-shell";
 
+import FondoApp from "@/components/comunes/FondoApp.vue";
 import { useContextoConexionStore } from "@/stores/contextoConexionStore";
 import { anioCreacion, autor, urlPerfilAutor } from "@/utils/infoApp";
 
@@ -169,6 +171,17 @@ onMounted(async () => {
 </script>
 
 <style scoped>
+/* Panel flotante, separado de los bordes de la ventana. */
+.barra-lateral.v-navigation-drawer {
+  top: 12px !important;
+  left: 12px !important;
+  width: 248px !important;
+  height: calc(100% - 24px) !important;
+  border: 0;
+  border-radius: 24px;
+  background-color: var(--vidrio-tinte);
+}
+
 .barra-lateral__marca {
   display: flex;
   align-items: center;
@@ -185,7 +198,7 @@ onMounted(async () => {
   width: 7px;
   height: 18px;
   background: rgb(var(--v-theme-primary));
-  transform: skewX(-18deg);
+  border-radius: 4px;
 }
 
 .barra-lateral__simbolo i:nth-child(1) {
@@ -197,15 +210,15 @@ onMounted(async () => {
 }
 
 .barra-lateral__nombre {
-  font-family: "Chakra Petch", "IBM Plex Sans", sans-serif;
-  font-size: 1.15rem;
-  font-weight: 600;
+  font-size: 1.1rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
   line-height: 1.2;
 }
 
 .barra-lateral__subtitulo {
   font-size: 0.75rem;
-  color: rgba(var(--v-theme-on-surface), 0.72);
+  color: rgba(var(--v-theme-on-surface), 0.82);
 }
 
 .barra-lateral__navegacion {
@@ -215,11 +228,13 @@ onMounted(async () => {
 .barra-lateral__indicador {
   position: absolute;
   inset: 0 12px auto;
-  border-radius: 8px;
-  background: rgb(var(--v-theme-superficie-alta));
-  box-shadow: inset 3px 0 0 rgb(var(--v-theme-primary));
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.2);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.5),
+    0 6px 16px -8px rgba(5, 4, 36, 0.7);
   transition:
-    transform 260ms cubic-bezier(0.3, 0.9, 0.3, 1),
+    transform 420ms cubic-bezier(0.3, 1.35, 0.5, 1),
     opacity 160ms ease;
 }
 
@@ -249,7 +264,7 @@ onMounted(async () => {
   padding: 12px 20px 18px;
   font-size: 0.7rem;
   line-height: 1.5;
-  color: rgba(var(--v-theme-on-surface), 0.72);
+  color: rgba(var(--v-theme-on-surface), 0.82);
 }
 
 /* Con poca altura se compacta el menú para que quepan todas las secciones. */

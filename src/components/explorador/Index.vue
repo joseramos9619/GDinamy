@@ -89,7 +89,7 @@
             {{ errorMensaje }}
           </v-alert>
 
-          <div class="d-flex justify-space-between align-center mt-4">
+          <div class="d-flex flex-wrap justify-space-between align-center ga-2 mt-4">
             <v-btn
               color="primary"
               prepend-icon="mdi-plus"
@@ -460,11 +460,11 @@ onMounted(() => {
 
 <style scoped>
 .explorador__campos {
-  flex: 2 1 280px;
+  flex: 2 1 200px;
 }
 
 .explorador__orden {
-  flex: 1 1 190px;
+  flex: 1 1 150px;
 }
 
 .texto-paginacion {
