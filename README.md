@@ -2,12 +2,30 @@
 
 Aplicación de escritorio para gestionar copias de seguridad **completas y parciales** de bases de datos MongoDB. Está construida con Tauri + Vue 3 + Vuetify + Pinia, y embebe los binarios oficiales de **MongoDB Database Tools** (`mongodump`, `mongorestore`, `mongoexport`, `mongoimport`) — no requiere tener MongoDB Database Tools instalado aparte en el sistema.
 
+![Respaldo en curso: los documentos viajan de la base de datos a la carpeta de destino](docs/capturas/respaldos.webp)
+
 ## Funcionalidades
 
 - **Conexiones**: guardar, editar, eliminar y probar perfiles de conexión a MongoDB.
 - **Respaldos**: completos (una base o todas) o parciales (colecciones específicas, con filtro JSON opcional por colección), con consola de progreso en vivo.
 - **Restauración**: desde una carpeta de respaldo, completa o restringida a ciertos `baseDatos.coleccion`, con opción de `--drop`.
 - **Historial**: registro automático de cada respaldo/restauración (fecha, tipo, duración, estado), con borrado individual o vaciado completo.
+- **Importación y exportación**: archivos JSON y CSV, y también TSV al importar.
+- **Explorador de datos**: buscar, crear, editar y eliminar documentos.
+- **Índices, esquema y agregación**: gestionar índices, descubrir los campos de una colección y probar pipelines de solo lectura.
+- **Comparación**: ver las diferencias entre dos colecciones y sincronizar las que elijas.
+
+## Capturas
+
+| Explorador de datos | Agregación |
+|---|---|
+| ![Tabla de documentos con filtro, campos y orden](docs/capturas/explorador.webp) | ![Etapas de un pipeline y sus resultados](docs/capturas/agregacion.webp) |
+
+| Historial | Gestión de índices |
+|---|---|
+| ![Operaciones ejecutadas con su estado y duración](docs/capturas/historial.webp) | ![Índices de una colección y formulario para crear otro](docs/capturas/indices.webp) |
+
+Las capturas usan datos de ejemplo.
 
 ## Prerrequisitos
 
