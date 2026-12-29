@@ -6,7 +6,7 @@
       :title="perfil.nombre"
     >
       <template #subtitle>
-        <span class="fuente-datos text-caption">{{ perfil.uri }}</span>
+        <span class="fuente-datos text-caption">{{ ocultarContrasena(perfil.uri) }}</span>
       </template>
 
       <template #append>
@@ -53,6 +53,8 @@
 </template>
 
 <script setup>
+import { ocultarContrasena } from "@/utils/uriSegura";
+
 defineProps({
   perfiles: { type: Array, default: () => [] },
   probando: { type: Object, default: () => ({}) },
