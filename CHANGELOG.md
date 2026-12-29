@@ -4,6 +4,8 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y 
 
 ## [Sin publicar]
 
+## [0.4.0] - 2026-12-29
+
 ### Cambiado
 
 - Interfaz rediseñada con paneles de vidrio translúcido sobre un fondo de color, menú flotante agrupado por tareas y pantallas adaptadas a ventanas pequeñas (#14).
@@ -73,7 +75,8 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y 
 - Restauración con `mongorestore`, completa o por colecciones.
 - Historial de operaciones, con borrado individual o completo.
 
-[Sin publicar]: https://github.com/joseramos9619/GDinamy/compare/v0.3.2...develop
+[Sin publicar]: https://github.com/joseramos9619/GDinamy/compare/v0.4.0...develop
+[0.4.0]: https://github.com/joseramos9619/GDinamy/releases/tag/v0.4.0
 [0.3.2]: https://github.com/joseramos9619/GDinamy/releases/tag/v0.3.2
 [0.3.1]: https://github.com/joseramos9619/GDinamy/releases/tag/v0.3.1
 [0.3.0]: https://github.com/joseramos9619/GDinamy/releases/tag/v0.3.0
